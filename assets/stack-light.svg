@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="224" viewBox="0 0 850 224" fill="none" role="img" aria-label="Tech Stack">
+  <title>Stack — ls ~/stack</title>
+  <style><![CDATA[
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .cmd-prompt { font-size: 12.5px; font-weight: 700; fill: #2563eb; }
+    .cmd-text { font-size: 12.5px; fill: #0f172a; }
+    .header-meta { font-size: 11px; fill: #64748b; }
+    .tool-name { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .tool-sub { font-size: 10px; fill: #64748b; }
+
+    .stack-tile {
+      opacity: 0;
+      animation: waveUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes waveUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="849" height="223" rx="14" fill="#ffffff" stroke="#d0e0f5" stroke-width="1"/>
+  <path d="M14 0.5 H836 Q849.5 0.5 849.5 14 V38 H0.5 V14 Q0.5 0.5 14 0.5 Z" fill="#f8fbff"/>
+  <line x1="0.5" y1="38" x2="849.5" y2="38" stroke="#e2ecf9" stroke-width="1"/>
+  <rect x="20" y="15" width="8" height="8" rx="2" fill="#60a5fa" class="dot-pulse-1"/>
+  <rect x="33" y="15" width="8" height="8" rx="2" fill="#2563eb" class="dot-pulse-2"/>
+  <rect x="46" y="15" width="8" height="8" rx="2" fill="#1e3a8a" class="dot-pulse-3"/>
+  <text x="68" y="23.5" class="mono cmd-prompt">$</text>
+  <text x="81" y="23.5" class="mono cmd-text">ls ~/stack</text>
+  <text x="828" y="23.5" text-anchor="end" class="mono header-meta">8 tools · pure inline SVG</text>
+
+  <g class="stack-tile" style="animation-delay:0.1s">
+    <rect x="24.0" y="54.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="36.0" y="68.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(44.0, 76.0)"><path d="M11.8 3C8.5 3 8.7 4.4 8.7 4.4V6.6H12.1V7.3H7.2C7.2 7.3 4.8 7.0 4.8 10.4C4.8 13.8 6.9 13.6 6.9 13.6H8.2V11.8C8.2 11.8 8.1 9.7 10.3 9.7H13.8C13.8 9.7 15.7 9.7 15.7 7.8V4.9C15.7 4.9 16.0 3 11.8 3ZM10.1 4.2A0.75 0.75 0 1 1 10.1 5.7A0.75 0.75 0 1 1 10.1 4.2Z" fill="#1e3a8a"/><path d="M12.2 21C15.5 21 15.3 19.6 15.3 19.6V17.4H11.9V16.7H16.8C16.8 16.7 19.2 17.0 19.2 13.6C19.2 10.2 17.1 10.4 17.1 10.4H15.8V12.2C15.8 12.2 15.9 14.3 13.7 14.3H10.2C10.2 14.3 8.3 14.3 8.3 16.2V19.1C8.3 19.1 8.0 21 12.2 21ZM13.9 19.8A0.75 0.75 0 1 1 13.9 18.3A0.75 0.75 0 1 1 13.9 19.8Z" fill="#60a5fa"/></g>
+    <text x="86.0" y="84.0" class="mono tool-name">Python</text>
+    <text x="86.0" y="100.0" class="mono tool-sub">AI &amp; Automation</text>
+    <rect x="176.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="183.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="191.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="198.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#1e3a8a"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.18s">
+    <rect x="228.0" y="54.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="240.0" y="68.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(248.0, 76.0)"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="#2563eb" stroke-width="1.8"/><path d="M6.5 10.2H12.3M9.4 10.2V17.2" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path d="M17.5 11.4C17.1 10.6 16.3 10.2 15.3 10.2C14.1 10.2 13.4 10.8 13.4 11.7C13.4 12.6 14.1 13.0 15.4 13.4C16.8 13.8 17.6 14.3 17.6 15.5C17.6 16.6 16.6 17.3 15.2 17.3C14.0 17.3 13.1 16.8 12.7 15.9" fill="none" stroke="#1e3a8a" stroke-width="1.9" stroke-linecap="round"/></g>
+    <text x="290.0" y="84.0" class="mono tool-name">TypeScript</text>
+    <text x="290.0" y="100.0" class="mono tool-sub">Typed Web Apps</text>
+    <rect x="380.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="387.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="395.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="402.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#1e3a8a"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.26s">
+    <rect x="432.0" y="54.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="444.0" y="68.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(452.0, 76.0)"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="#2563eb" stroke-width="1.8"/><path d="M10.5 10.2V15.3C10.5 16.6 9.8 17.3 8.6 17.3C7.7 17.3 7.1 16.9 6.8 16.2" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path d="M17.4 11.4C17.0 10.6 16.2 10.2 15.2 10.2C14.0 10.2 13.3 10.8 13.3 11.7C13.3 12.6 14.0 13.0 15.3 13.4C16.7 13.8 17.5 14.3 17.5 15.5C17.5 16.6 16.5 17.3 15.1 17.3C13.9 17.3 13.0 16.8 12.6 15.9" fill="none" stroke="#1e3a8a" stroke-width="1.9" stroke-linecap="round"/></g>
+    <text x="494.0" y="84.0" class="mono tool-name">JavaScript</text>
+    <text x="494.0" y="100.0" class="mono tool-sub">Frontend &amp; Tools</text>
+    <rect x="584.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="591.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="599.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="606.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#eff6ff"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.34s">
+    <rect x="636.0" y="54.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="648.0" y="68.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(656.0, 76.0)"><polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2" fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-linejoin="round"/><path d="M11.6 9.1C10.9 8.5 10.0 8.2 9.1 8.2C7.1 8.2 5.8 9.8 5.8 12C5.8 14.2 7.1 15.8 9.1 15.8C10.1 15.8 11.0 15.4 11.6 14.7" fill="none" stroke="#1e3a8a" stroke-width="1.9" stroke-linecap="round"/><path d="M14.5 9.6L13.7 14.4M17.1 9.6L16.3 14.4M13.1 11.1H17.8M12.8 13.0H17.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/></g>
+    <text x="698.0" y="84.0" class="mono tool-name">C#</text>
+    <text x="698.0" y="100.0" class="mono tool-sub">Games &amp; Motion</text>
+    <rect x="788.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="795.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="803.0" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="810.5" y="108.0" width="5.5" height="5.5" rx="1.4" fill="#eff6ff"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.24s">
+    <rect x="24.0" y="136.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="36.0" y="150.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(44.0, 158.0)"><path d="M4.5 3.5H19.5L18.1 18.2L12 20.3L5.9 18.2L4.5 3.5Z" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.8 7.5H8.5L8.9 11.2H15.2L14.7 15.4L12 16.3L9.3 15.4L9.1 13.6" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="86.0" y="166.0" class="mono tool-name">HTML5</text>
+    <text x="86.0" y="182.0" class="mono tool-sub">Semantic Markup</text>
+    <rect x="176.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="183.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="191.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="198.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#1e3a8a"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.32s">
+    <rect x="228.0" y="136.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="240.0" y="150.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(248.0, 158.0)"><path d="M4.5 3.5H19.5L18.1 18.2L12 20.3L5.9 18.2L4.5 3.5Z" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.6H15.8L15.3 11.4H9.4M15.3 11.4L14.8 15.5L12 16.4L9.2 15.5L9.0 13.7" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="290.0" y="166.0" class="mono tool-name">CSS3</text>
+    <text x="290.0" y="182.0" class="mono tool-sub">Motion &amp; Layouts</text>
+    <rect x="380.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="387.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="395.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="402.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#eff6ff"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.4s">
+    <rect x="432.0" y="136.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="444.0" y="150.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(452.0, 158.0)"><line x1="8" y1="6.5" x2="8" y2="17.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><path d="M8 14.5C8 11.5 16 12.2 16 8.8" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="6" r="2.2" fill="#1e3a8a"/><circle cx="8" cy="18" r="2.2" fill="#1e3a8a"/><circle cx="16" cy="7.5" r="2.2" fill="#2563eb"/></g>
+    <text x="494.0" y="166.0" class="mono tool-name">Git</text>
+    <text x="494.0" y="182.0" class="mono tool-sub">Version Control</text>
+    <rect x="584.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="591.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="599.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="606.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#1e3a8a"/>
+  </g>
+  <g class="stack-tile" style="animation-delay:0.48s">
+    <rect x="636.0" y="136.0" width="190.0" height="68" rx="10" fill="#f4f8ff" stroke="#d0e0f5" stroke-width="1"/>
+    <rect x="648.0" y="150.0" width="40" height="40" rx="8" fill="#eff6ff" stroke="#e2ecf9" stroke-width="1"/>
+    <g transform="translate(656.0, 158.0)"><path d="M16.8 3.6L20.2 5.3V18.7L16.8 20.4L8.5 12L16.8 3.6Z" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.2 8.2L16.8 18.5M4.2 15.8L16.8 5.5M4.2 8.2V15.8" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="698.0" y="166.0" class="mono tool-name">VS Code</text>
+    <text x="698.0" y="182.0" class="mono tool-sub">Daily Workbench</text>
+    <rect x="788.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#bfdbfe"/><rect x="795.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#60a5fa"/><rect x="803.0" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#2563eb"/><rect x="810.5" y="190.0" width="5.5" height="5.5" rx="1.4" fill="#1e3a8a"/>
+  </g>
+</svg>

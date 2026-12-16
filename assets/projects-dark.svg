@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="308" viewBox="0 0 850 308" fill="none" role="img" aria-label="Featured Projects">
+  <title>Featured Projects — gh repo list --pinned</title>
+  <style><![CDATA[
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .cmd-prompt { font-size: 12.5px; font-weight: 700; fill: #58a6ff; }
+    .cmd-text { font-size: 12.5px; fill: #e6edf3; }
+    .header-meta { font-size: 11px; fill: #6e7f96; }
+    .p-name { font-size: 13.5px; font-weight: 700; fill: #79c0ff; }
+    .p-stars { font-size: 11.5px; font-weight: 600; fill: #9fb1c8; }
+    .p-desc { font-size: 11px; fill: #9fb1c8; }
+    .p-tag { font-size: 10px; font-weight: 600; fill: #79c0ff; }
+    .foot-cmd { font-size: 11.5px; fill: #e6edf3; }
+    .foot-meta { font-size: 10.5px; fill: #6e7f96; }
+
+    .proj-card {
+      opacity: 0;
+      animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .push-sq {
+      animation: pushWave 1.6s ease-in-out infinite;
+    }
+    .foot-cursor {
+      animation: blink 1.05s steps(2, start) infinite;
+    }
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pushWave {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="849" height="307" rx="14" fill="#0d1117" stroke="#212b3d" stroke-width="1"/>
+  <path d="M14 0.5 H836 Q849.5 0.5 849.5 14 V38 H0.5 V14 Q0.5 0.5 14 0.5 Z" fill="#11161f"/>
+  <line x1="0.5" y1="38" x2="849.5" y2="38" stroke="#1d2636" stroke-width="1"/>
+  <rect x="20" y="15" width="8" height="8" rx="2" fill="#1f6feb" class="dot-pulse-1"/>
+  <rect x="33" y="15" width="8" height="8" rx="2" fill="#58a6ff" class="dot-pulse-2"/>
+  <rect x="46" y="15" width="8" height="8" rx="2" fill="#79c0ff" class="dot-pulse-3"/>
+  <text x="68" y="23.5" class="mono cmd-prompt">$</text>
+  <text x="81" y="23.5" class="mono cmd-text">gh repo list --pinned --limit 4</text>
+  <text x="828" y="23.5" text-anchor="end" class="mono header-meta">4 featured</text>
+
+  <!-- 2x2 Featured Projects Grid -->
+  <g class="proj-card" style="animation-delay:0.12s">
+    <rect x="24.0" y="54.0" width="393.0" height="94" rx="10" fill="#131924" stroke="#212b3d" stroke-width="1"/>
+    <rect x="36.0" y="68.0" width="4" height="66" rx="2" fill="#79c0ff"/>
+    <!-- Pure inline repo book icon -->
+    <g transform="translate(49.0, 68.0)">
+      <path d="M2 2.2C2 1.5 2.5 1 3.2 1H11.5V12.5H3.2C2.5 12.5 2 12 2 11.3V2.2Z" fill="none" stroke="#58a6ff" stroke-width="1.35"/>
+      <line x1="4.5" y1="4.2" x2="9.2" y2="4.2" stroke="#79c0ff" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="4.5" y1="7.0" x2="8.2" y2="7.0" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="67.0" y="79.5" class="mono p-name">SketchFang</text>
+    <!-- Pure inline star icon + count -->
+    <g transform="translate(379.8, 68.5)">
+      <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="#79c0ff"/>
+    </g>
+    <text x="403.0" y="78.5" text-anchor="end" class="mono p-stars">0</text>
+    <text x="50.0" y="101.0" class="mono p-desc">Educational research pipeline for studying</text>
+    <text x="50.0" y="116.0" class="mono p-desc">Sketchfab 3D asset paths (BINZ / OSGJS / glTF).</text>
+    <!-- Tech Tag Pill -->
+    <rect x="50.0" y="124.0" width="63.0" height="17" rx="4.5" fill="#13223b" stroke="#212b3d" stroke-width="0.8"/>
+    <rect x="56.0" y="129.5" width="6" height="6" rx="1.5" fill="#79c0ff"/>
+    <text x="67.0" y="135.8" class="mono p-tag">Python</text>
+    <rect x="371.0" y="129.0" width="6" height="6" rx="1.5" fill="#0c2d6b"/><rect x="379.0" y="129.0" width="6" height="6" rx="1.5" fill="#1f6feb"/><rect x="387.0" y="129.0" width="6" height="6" rx="1.5" fill="#58a6ff"/><rect x="395.0" y="129.0" width="6" height="6" rx="1.5" fill="#79c0ff"/>
+  </g>
+  <g class="proj-card" style="animation-delay:0.24s">
+    <rect x="433.0" y="54.0" width="393.0" height="94" rx="10" fill="#131924" stroke="#212b3d" stroke-width="1"/>
+    <rect x="445.0" y="68.0" width="4" height="66" rx="2" fill="#58a6ff"/>
+    <!-- Pure inline repo book icon -->
+    <g transform="translate(458.0, 68.0)">
+      <path d="M2 2.2C2 1.5 2.5 1 3.2 1H11.5V12.5H3.2C2.5 12.5 2 12 2 11.3V2.2Z" fill="none" stroke="#58a6ff" stroke-width="1.35"/>
+      <line x1="4.5" y1="4.2" x2="9.2" y2="4.2" stroke="#79c0ff" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="4.5" y1="7.0" x2="8.2" y2="7.0" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="476.0" y="79.5" class="mono p-name">AGENTVIP</text>
+    <!-- Pure inline star icon + count -->
+    <g transform="translate(788.8, 68.5)">
+      <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="#79c0ff"/>
+    </g>
+    <text x="812.0" y="78.5" text-anchor="end" class="mono p-stars">0</text>
+    <text x="459.0" y="101.0" class="mono p-desc">Autonomous AI agent workspace combining a Python</text>
+    <text x="459.0" y="116.0" class="mono p-desc">core engine with TypeScript tooling &amp; web UI.</text>
+    <!-- Tech Tag Pill -->
+    <rect x="459.0" y="124.0" width="95.5" height="17" rx="4.5" fill="#13223b" stroke="#212b3d" stroke-width="0.8"/>
+    <rect x="465.0" y="129.5" width="6" height="6" rx="1.5" fill="#58a6ff"/>
+    <text x="476.0" y="135.8" class="mono p-tag">Python · TS</text>
+    <rect x="780.0" y="129.0" width="6" height="6" rx="1.5" fill="#1f6feb"/><rect x="788.0" y="129.0" width="6" height="6" rx="1.5" fill="#58a6ff"/><rect x="796.0" y="129.0" width="6" height="6" rx="1.5" fill="#79c0ff"/><rect x="804.0" y="129.0" width="6" height="6" rx="1.5" fill="#0c2d6b"/>
+  </g>
+  <g class="proj-card" style="animation-delay:0.36s">
+    <rect x="24.0" y="162.0" width="393.0" height="94" rx="10" fill="#131924" stroke="#212b3d" stroke-width="1"/>
+    <rect x="36.0" y="176.0" width="4" height="66" rx="2" fill="#1f6feb"/>
+    <!-- Pure inline repo book icon -->
+    <g transform="translate(49.0, 176.0)">
+      <path d="M2 2.2C2 1.5 2.5 1 3.2 1H11.5V12.5H3.2C2.5 12.5 2 12 2 11.3V2.2Z" fill="none" stroke="#58a6ff" stroke-width="1.35"/>
+      <line x1="4.5" y1="4.2" x2="9.2" y2="4.2" stroke="#79c0ff" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="4.5" y1="7.0" x2="8.2" y2="7.0" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="67.0" y="187.5" class="mono p-name">Shadowboxing</text>
+    <!-- Pure inline star icon + count -->
+    <g transform="translate(379.8, 176.5)">
+      <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="#79c0ff"/>
+    </g>
+    <text x="403.0" y="186.5" text-anchor="end" class="mono p-stars">1</text>
+    <text x="50.0" y="209.0" class="mono p-desc">Interactive C# game and fast-paced shadowboxing</text>
+    <text x="50.0" y="224.0" class="mono p-desc">movement training prototype.</text>
+    <!-- Tech Tag Pill -->
+    <rect x="50.0" y="232.0" width="37.0" height="17" rx="4.5" fill="#13223b" stroke="#212b3d" stroke-width="0.8"/>
+    <rect x="56.0" y="237.5" width="6" height="6" rx="1.5" fill="#1f6feb"/>
+    <text x="67.0" y="243.8" class="mono p-tag">C#</text>
+    <rect x="371.0" y="237.0" width="6" height="6" rx="1.5" fill="#58a6ff"/><rect x="379.0" y="237.0" width="6" height="6" rx="1.5" fill="#79c0ff"/><rect x="387.0" y="237.0" width="6" height="6" rx="1.5" fill="#0c2d6b"/><rect x="395.0" y="237.0" width="6" height="6" rx="1.5" fill="#1f6feb"/>
+  </g>
+  <g class="proj-card" style="animation-delay:0.48s">
+    <rect x="433.0" y="162.0" width="393.0" height="94" rx="10" fill="#131924" stroke="#212b3d" stroke-width="1"/>
+    <rect x="445.0" y="176.0" width="4" height="66" rx="2" fill="#79c0ff"/>
+    <!-- Pure inline repo book icon -->
+    <g transform="translate(458.0, 176.0)">
+      <path d="M2 2.2C2 1.5 2.5 1 3.2 1H11.5V12.5H3.2C2.5 12.5 2 12 2 11.3V2.2Z" fill="none" stroke="#58a6ff" stroke-width="1.35"/>
+      <line x1="4.5" y1="4.2" x2="9.2" y2="4.2" stroke="#79c0ff" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="4.5" y1="7.0" x2="8.2" y2="7.0" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="476.0" y="187.5" class="mono p-name">Timdothatlac</text>
+    <!-- Pure inline star icon + count -->
+    <g transform="translate(788.8, 176.5)">
+      <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="#79c0ff"/>
+    </g>
+    <text x="812.0" y="186.5" text-anchor="end" class="mono p-stars">0</text>
+    <text x="459.0" y="209.0" class="mono p-desc">Full-stack lost-and-found web application powered</text>
+    <text x="459.0" y="224.0" class="mono p-desc">by Python, HTML5, and JavaScript.</text>
+    <!-- Tech Tag Pill -->
+    <rect x="459.0" y="232.0" width="102.0" height="17" rx="4.5" fill="#13223b" stroke="#212b3d" stroke-width="0.8"/>
+    <rect x="465.0" y="237.5" width="6" height="6" rx="1.5" fill="#79c0ff"/>
+    <text x="476.0" y="243.8" class="mono p-tag">Python · Web</text>
+    <rect x="780.0" y="237.0" width="6" height="6" rx="1.5" fill="#79c0ff"/><rect x="788.0" y="237.0" width="6" height="6" rx="1.5" fill="#0c2d6b"/><rect x="796.0" y="237.0" width="6" height="6" rx="1.5" fill="#1f6feb"/><rect x="804.0" y="237.0" width="6" height="6" rx="1.5" fill="#58a6ff"/>
+  </g>
+
+  <!-- Bottom Terminal Footer -->
+  <path d="M0.5 268 H849.5 V294 Q849.5 307.5 836 307.5 H14 Q0.5 307.5 0.5 294 Z" fill="#11161f"/>
+  <line x1="0.5" y1="268" x2="849.5" y2="268" stroke="#1d2636" stroke-width="1"/>
+  <text x="24" y="291.5" class="mono cmd-prompt">$</text>
+  <text x="37" y="291.5" class="mono foot-cmd">git push origin main</text>
+  <rect x="224" y="284" width="7.5" height="7.5" rx="1.8" fill="#161b22" class="push-sq" style="animation-delay:0.0s"/><rect x="235" y="284" width="7.5" height="7.5" rx="1.8" fill="#0c2d6b" class="push-sq" style="animation-delay:0.16s"/><rect x="246" y="284" width="7.5" height="7.5" rx="1.8" fill="#1f6feb" class="push-sq" style="animation-delay:0.32s"/><rect x="257" y="284" width="7.5" height="7.5" rx="1.8" fill="#58a6ff" class="push-sq" style="animation-delay:0.48s"/><rect x="268" y="284" width="7.5" height="7.5" rx="1.8" fill="#79c0ff" class="push-sq" style="animation-delay:0.64s"/>
+  <text x="288" y="291.5" class="mono foot-meta">up-to-date</text>
+  <text x="812" y="291.5" text-anchor="end" class="mono foot-meta">synced 2026-12-16 UTC</text>
+  <rect x="820" y="282.5" width="7" height="11" rx="1.8" fill="#79c0ff" class="foot-cursor"/>
+</svg>

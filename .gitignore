@@ -1,0 +1,9 @@
+# Local temporary preview file
+preview.html
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
