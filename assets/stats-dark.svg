@@ -58,10 +58,8 @@
     .lp{font-weight:700;fill:#eaf2ff}
 
     .bs{opacity:0;transform-box:fill-box;transform-origin:center;animation:chargeUp 0.36s cubic-bezier(0.22,1,0.36,1) both}
-    .spark{animation:sparkPulse 1.9s ease-in-out 1.2s infinite}
     .ws{opacity:0;transform-box:fill-box;transform-origin:center;animation:wafflePop 0.44s cubic-bezier(0.22,1,0.36,1) both}
     .lg{opacity:0;animation:fadeIn 0.42s ease-out both}
-    .on-dot{animation:dotBlink 1.8s ease-in-out infinite}
 
     .b0{animation-delay:0.08s}.b1{animation-delay:0.12s}.b2{animation-delay:0.17s}.b3{animation-delay:0.22s}.b4{animation-delay:0.26s}.b5{animation-delay:0.30s}.b6{animation-delay:0.35s}.b7{animation-delay:0.40s}.b8{animation-delay:0.44s}.b9{animation-delay:0.48s}.b10{animation-delay:0.53s}.b11{animation-delay:0.57s}.b12{animation-delay:0.62s}.b13{animation-delay:0.66s}.b14{animation-delay:0.71s}.b15{animation-delay:0.75s}.b16{animation-delay:0.80s}.b17{animation-delay:0.84s}.b18{animation-delay:0.89s}.b19{animation-delay:0.93s}
     .w0{animation-delay:0.12s}.w1{animation-delay:0.16s}.w2{animation-delay:0.21s}.w3{animation-delay:0.26s}.w4{animation-delay:0.30s}.w5{animation-delay:0.34s}.w6{animation-delay:0.39s}.w7{animation-delay:0.43s}.w8{animation-delay:0.48s}.w9{animation-delay:0.52s}.w10{animation-delay:0.57s}.w11{animation-delay:0.61s}.w12{animation-delay:0.66s}.w13{animation-delay:0.70s}.w14{animation-delay:0.75s}.w15{animation-delay:0.79s}.w16{animation-delay:0.84s}.w17{animation-delay:0.89s}.w18{animation-delay:0.93s}
@@ -70,14 +68,12 @@
       0%{opacity:0;transform:translateY(6px) scale(0.7)}
       100%{opacity:1;transform:translateY(0) scale(1)}
     }
-    @keyframes sparkPulse{0%,100%{opacity:1}50%{opacity:0.55}}
     @keyframes wafflePop{
       0%{opacity:0;transform:scale(0.15)}
       72%{opacity:1;transform:scale(1.12)}
       100%{opacity:1;transform:scale(1)}
     }
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    @keyframes dotBlink{0%,100%{opacity:1}50%{opacity:0.25}}
   ]]></style>
 
   <g clip-path="url(#cardClip)">
@@ -98,17 +94,17 @@
   <line x1="380" y1="280" x2="380" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="390" y1="280" x2="390" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="400" y1="280" x2="400" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="410" y1="280" x2="410" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="420" y1="280" x2="420" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="430" y1="280" x2="430" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="440" y1="280" x2="440" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="450" y1="280" x2="450" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="460" y1="280" x2="460" y2="283" stroke="#1e3050" stroke-width="1"/><line x1="470" y1="280" x2="470" y2="283" stroke="#1e3050" stroke-width="1"/>
   <path d="M14 1 H836 Q849 1 849 14 V38 H1 V14 Q1 1 14 1 Z" fill="url(#hdrGrad)"/>
   <line x1="1" y1="38" x2="849" y2="38" stroke="#182640" stroke-width="1"/>
-  <rect x="20" y="15" width="7.5" height="7.5" rx="1.8" fill="#1f6feb"/>
-  <rect x="32" y="15" width="7.5" height="7.5" rx="1.8" fill="#58a6ff"/>
-  <rect x="44" y="15" width="7.5" height="7.5" rx="1.8" fill="#00e5ff" filter="url(#softGlow)"/>
-  <text x="64" y="23.5" class="m cp">$</text>
-  <text x="77" y="23.5" class="m ct">gh stats --telemetry --langs</text>
-  <circle cx="707.2" cy="19.5" r="3" fill="#00e5ff" class="on-dot" filter="url(#softGlow)"/>
-  <text x="828" y="23" text-anchor="end" class="m hm">PREVIEW // SYNC</text>
+  <rect x="20" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#1f6feb"/>
+  <rect x="32" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#58a6ff"/>
+  <rect x="44" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#00e5ff" filter="url(#softGlow)"/>
+  <text x="64" y="19.5" dominant-baseline="central" class="m cp">$</text>
+  <text x="77" y="19.5" dominant-baseline="central" class="m ct">gh stats --telemetry --langs</text>
+  <circle cx="707.2" cy="19.5" r="3" fill="#00e5ff" opacity="1" filter="url(#softGlow)"/>
+  <text x="828" y="19.5" text-anchor="end" dominant-baseline="central" class="m hm">PREVIEW // SYNC</text>
 
-  <!-- Left Section: Reactor Telemetry -->
-  <rect x="26" y="54" width="7" height="7" rx="1.8" fill="#58a6ff" filter="url(#softGlow)"/>
-  <text x="39" y="61.5" class="m st">REACTOR TELEMETRY</text>
+  <!-- Left Section: Reactor Telemetry (shared sub_cy = 58.0) -->
+  <rect x="26" y="54.5" width="7" height="7" rx="1.8" fill="#58a6ff" filter="url(#softGlow)"/>
+  <text x="39" y="58.0" dominant-baseline="central" class="m st">REACTOR TELEMETRY</text>
   <text x="68" y="84" text-anchor="middle" class="m sv" filter="url(#softGlow)">899</text>
   <rect x="56.5" y="200.0" width="10" height="8" rx="2" fill="#131c2e"/><rect x="69.5" y="200.0" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="56.5" y="200.0" width="10" height="8" rx="2" fill="#0c2d6b" class="bs b0"/><rect x="69.5" y="200.0" width="10" height="8" rx="2" fill="#0c2d6b" class="bs b0"/>
@@ -129,7 +125,7 @@
   <rect x="56.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/><rect x="69.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="56.5" y="113.6" width="10" height="8" rx="2" fill="#00e5ff" class="bs b8"/><rect x="69.5" y="113.6" width="10" height="8" rx="2" fill="#00e5ff" class="bs b8"/>
   <rect x="56.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/><rect x="69.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/>
-  <g class="bs b9"><g class="spark" filter="url(#neonGlow)"><rect x="56.5" y="102.8" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="69.5" y="102.8" width="10" height="8" rx="2" fill="#a5f3fc"/></g></g>
+  <g class="bs b9" filter="url(#neonGlow)"><rect x="56.5" y="102.8" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="69.5" y="102.8" width="10" height="8" rx="2" fill="#a5f3fc"/></g>
   <text x="68" y="230" text-anchor="middle" class="m sl">Commits</text>
   <text x="150" y="84" text-anchor="middle" class="m sv" filter="url(#softGlow)">24</text>
   <rect x="138.5" y="200.0" width="10" height="8" rx="2" fill="#131c2e"/><rect x="151.5" y="200.0" width="10" height="8" rx="2" fill="#131c2e"/>
@@ -149,7 +145,7 @@
   <rect x="138.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/><rect x="151.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="138.5" y="124.4" width="10" height="8" rx="2" fill="#58a6ff" class="bs b9"/><rect x="151.5" y="124.4" width="10" height="8" rx="2" fill="#58a6ff" class="bs b9"/>
   <rect x="138.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/><rect x="151.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/>
-  <g class="bs b10"><g class="spark" filter="url(#neonGlow)"><rect x="138.5" y="113.6" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="151.5" y="113.6" width="10" height="8" rx="2" fill="#a5f3fc"/></g></g>
+  <g class="bs b10" filter="url(#neonGlow)"><rect x="138.5" y="113.6" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="151.5" y="113.6" width="10" height="8" rx="2" fill="#a5f3fc"/></g>
   <rect x="138.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/><rect x="151.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/>
   <text x="150" y="230" text-anchor="middle" class="m sl">PRs</text>
   <text x="232" y="84" text-anchor="middle" class="m sv" filter="url(#softGlow)">16</text>
@@ -168,7 +164,7 @@
   <rect x="220.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/><rect x="233.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="220.5" y="135.2" width="10" height="8" rx="2" fill="#58a6ff" class="bs b10"/><rect x="233.5" y="135.2" width="10" height="8" rx="2" fill="#58a6ff" class="bs b10"/>
   <rect x="220.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/><rect x="233.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/>
-  <g class="bs b11"><g class="spark" filter="url(#neonGlow)"><rect x="220.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="233.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/></g></g>
+  <g class="bs b11" filter="url(#neonGlow)"><rect x="220.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="233.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/></g>
   <rect x="220.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/><rect x="233.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="220.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/><rect x="233.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/>
   <text x="232" y="230" text-anchor="middle" class="m sl">Issues</text>
@@ -186,7 +182,7 @@
   <rect x="302.5" y="146.0" width="10" height="8" rx="2" fill="#131c2e"/><rect x="315.5" y="146.0" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="302.5" y="146.0" width="10" height="8" rx="2" fill="#1f6feb" class="bs b11"/><rect x="315.5" y="146.0" width="10" height="8" rx="2" fill="#1f6feb" class="bs b11"/>
   <rect x="302.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/><rect x="315.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/>
-  <g class="bs b12"><g class="spark" filter="url(#neonGlow)"><rect x="302.5" y="135.2" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="315.5" y="135.2" width="10" height="8" rx="2" fill="#a5f3fc"/></g></g>
+  <g class="bs b12" filter="url(#neonGlow)"><rect x="302.5" y="135.2" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="315.5" y="135.2" width="10" height="8" rx="2" fill="#a5f3fc"/></g>
   <rect x="302.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/><rect x="315.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="302.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/><rect x="315.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="302.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/><rect x="315.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/>
@@ -207,7 +203,7 @@
   <rect x="384.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/><rect x="397.5" y="135.2" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="384.5" y="135.2" width="10" height="8" rx="2" fill="#58a6ff" class="bs b14"/><rect x="397.5" y="135.2" width="10" height="8" rx="2" fill="#58a6ff" class="bs b14"/>
   <rect x="384.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/><rect x="397.5" y="124.4" width="10" height="8" rx="2" fill="#131c2e"/>
-  <g class="bs b15"><g class="spark" filter="url(#neonGlow)"><rect x="384.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="397.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/></g></g>
+  <g class="bs b15" filter="url(#neonGlow)"><rect x="384.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/><rect x="397.5" y="124.4" width="10" height="8" rx="2" fill="#a5f3fc"/></g>
   <rect x="384.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/><rect x="397.5" y="113.6" width="10" height="8" rx="2" fill="#131c2e"/>
   <rect x="384.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/><rect x="397.5" y="102.8" width="10" height="8" rx="2" fill="#131c2e"/>
   <text x="396" y="230" text-anchor="middle" class="m sl">Repos</text>
@@ -216,10 +212,10 @@
   <!-- Vertical HUD Divider -->
   <line x1="456" y1="54" x2="456" y2="264" stroke="#182640" stroke-width="1"/>
 
-  <!-- Right Section: 10x10 Matrix Waffle -->
-  <rect x="478" y="54" width="7" height="7" rx="1.8" fill="#00e5ff" filter="url(#softGlow)"/>
-  <text x="491" y="61.5" class="m st">LANGUAGE MATRIX</text>
-  <text x="826" y="61.5" text-anchor="end" class="m ss">10×10 waffle (100 sq)</text>
+  <!-- Right Section: 10x10 Matrix Waffle (shared sub_cy = 58.0) -->
+  <rect x="478" y="54.5" width="7" height="7" rx="1.8" fill="#00e5ff" filter="url(#softGlow)"/>
+  <text x="491" y="58.0" dominant-baseline="central" class="m st">LANGUAGE MATRIX</text>
+  <text x="826" y="58.0" text-anchor="end" dominant-baseline="central" class="m ss">10×10 waffle (100 sq)</text>
 
   <g>
     <rect x="580" y="70" width="138.5" height="138.5" rx="9" fill="url(#glassGrad)" stroke="#1e3050" stroke-width="1"/>

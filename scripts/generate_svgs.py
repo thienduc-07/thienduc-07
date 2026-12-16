@@ -824,14 +824,17 @@ def hud_header_bar(
 ) -> str:
     lv = theme["levels"]
     glow = ' filter="url(#softGlow)"' if theme["is_dark"] else ""
+    header_cy = (1 + height) / 2.0  # Exact vertical center of header bar (19.5)
+    sq_sz = 7.5
+    sq_y = header_cy - sq_sz / 2.0
     parts = [
         f'<path d="M14 1 H{SVG_WIDTH - 14} Q{SVG_WIDTH - 1} 1 {SVG_WIDTH - 1} 14 V{height} H1 V14 Q1 1 14 1 Z" fill="url(#hdrGrad)"/>',
         f'<line x1="1" y1="{height}" x2="{SVG_WIDTH - 1}" y2="{height}" stroke="{theme["divider"]}" stroke-width="1"/>',
-        f'<rect x="20" y="15" width="7.5" height="7.5" rx="1.8" fill="{lv[2]}"/>',
-        f'<rect x="32" y="15" width="7.5" height="7.5" rx="1.8" fill="{lv[3]}"/>',
-        f'<rect x="44" y="15" width="7.5" height="7.5" rx="1.8" fill="{lv[4]}"{glow}/>',
-        f'<text x="64" y="23.5" class="m cp">$</text>',
-        f'<text x="77" y="23.5" class="m ct">{escape(command)}</text>',
+        f'<rect x="20" y="{sq_y:.2f}" width="{sq_sz}" height="{sq_sz}" rx="1.8" fill="{lv[2]}"/>',
+        f'<rect x="32" y="{sq_y:.2f}" width="{sq_sz}" height="{sq_sz}" rx="1.8" fill="{lv[3]}"/>',
+        f'<rect x="44" y="{sq_y:.2f}" width="{sq_sz}" height="{sq_sz}" rx="1.8" fill="{lv[4]}"{glow}/>',
+        f'<text x="64" y="{header_cy:.1f}" dominant-baseline="central" class="m cp">$</text>',
+        f'<text x="77" y="{header_cy:.1f}" dominant-baseline="central" class="m ct">{escape(command)}</text>',
     ]
     if right_extra:
         parts.append(right_extra)
@@ -840,10 +843,10 @@ def hud_header_bar(
             # Account for monospace 10.5px + 0.8px letter-spacing (~7.25px/char) + 12px gap
             dot_x = SVG_WIDTH - 22 - len(right_badge) * 7.25 - 12
             parts.append(
-                f'<circle cx="{dot_x:.1f}" cy="19.5" r="3" fill="{theme["online_dot"]}" class="on-dot"{glow}/>'
+                f'<circle cx="{dot_x:.1f}" cy="{header_cy:.1f}" r="3" fill="{theme["online_dot"]}" opacity="1"{glow}/>'
             )
         parts.append(
-            f'<text x="{SVG_WIDTH - 22}" y="23" text-anchor="end" class="m hm">{escape(right_badge)}</text>'
+            f'<text x="{SVG_WIDTH - 22}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">{escape(right_badge)}</text>'
         )
     return "\n  ".join(parts)
 
@@ -1003,9 +1006,16 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
 
     name_w = total_cols * pf_pitch
     name_bot = pf_oy + 7 * pf_pitch
-    meta_y = max(174, name_bot + 26)
-    tagline_y = meta_y + 30
-    loc_y = tagline_y + 31
+    meta_cy = max(172.0, name_bot + 26.0)
+    tagline_y = meta_cy + 31.0
+    loc_cy = tagline_y + 28.0
+
+    # Shared vertical center axis for Hero header row (left prompt + right SYSTEM // ONLINE pill)
+    header_cy = 38.0
+    pill_h = 24.0
+    pill_y = header_cy - pill_h / 2.0
+    sq_h = 7.5
+    sq_y = header_cy - sq_h / 2.0
 
     username = PROFILE["username"]
     tagline = truncate_text(PROFILE["tagline"], 58)
@@ -1017,7 +1027,6 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     extra_defs = f"""    <clipPath id="avClip">
       <rect x="26" y="31" width="214" height="214" rx="8"/>
     </clipPath>
-    <g id="nameGeom">{"".join(clip_rects)}</g>
     <clipPath id="nameClip">
       {"".join(clip_rects)}
     </clipPath>
@@ -1053,14 +1062,9 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
 
     .ac{{opacity:0;transform-box:fill-box;transform-origin:center;animation-duration:0.62s;animation-timing-function:cubic-bezier(0.22,1,0.36,1);animation-fill-mode:both}}
     .ks{{opacity:0;transform-box:fill-box;transform-origin:center;animation:slam 0.56s cubic-bezier(0.22,1,0.36,1) both}}
-    .av-visor{{animation:visorPulse 3.4s ease-in-out 1.4s infinite}}
     .scan-beam{{animation:laserScan 6s cubic-bezier(0.4,0,0.2,1) 1.3s infinite;opacity:0}}
     .sheen-bar{{transform-box:fill-box;transform-origin:center;animation:sheenSweep 4.6s ease-in-out 1.4s infinite both}}
-    .gl-a{{opacity:0;animation:glitchA 7.2s steps(1,end) 2.2s infinite}}
-    .gl-b{{opacity:0;animation:glitchB 7.2s steps(1,end) 2.2s infinite}}
     .fu{{opacity:0;animation:fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
-    .cur{{animation:curBlink 1.05s steps(2,start) infinite}}
 
     {"".join(scatter_css)}
     {delay_css}
@@ -1070,7 +1074,6 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
       72%{{opacity:1;transform:translateY(2px) scale(0.96)}}
       100%{{opacity:1;transform:translateY(0) scale(1)}}
     }}
-    @keyframes visorPulse{{0%,100%{{opacity:1}}50%{{opacity:0.68}}}}
     @keyframes laserScan{{
       0%{{opacity:0;transform:translateY(-36px)}}
       5%{{opacity:1}}
@@ -1083,31 +1086,10 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
       38%{{transform:translateX({name_w + 180}px) skewX(-24deg)}}
       100%{{transform:translateX({name_w + 180}px) skewX(-24deg)}}
     }}
-    @keyframes glitchA{{
-      0%,95%,100%{{opacity:0;transform:translate(0,0)}}
-      95.8%{{opacity:0.55;transform:translate(-3px,0.5px)}}
-      97.2%{{opacity:0.35;transform:translate(2.5px,-0.5px)}}
-      98.4%{{opacity:0;transform:translate(0,0)}}
-    }}
-    @keyframes glitchB{{
-      0%,95%,100%{{opacity:0;transform:translate(0,0)}}
-      96.2%{{opacity:0.45;transform:translate(3px,-0.5px)}}
-      97.8%{{opacity:0.25;transform:translate(-2px,0.5px)}}
-      98.8%{{opacity:0;transform:translate(0,0)}}
-    }}
     @keyframes fadeUp{{0%{{opacity:0;transform:translateY(10px)}}100%{{opacity:1;transform:translateY(0)}}}}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
-    @keyframes curBlink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura_blobs)}
-
-  <!-- Top-Right HUD Telemetry Pill -->
-  <g class="fu" style="animation-delay:0.12s">
-    <rect x="672" y="19" width="156" height="23" rx="6" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>
-    <circle cx="687" cy="30.5" r="3.2" fill="{theme["online_dot"]}" class="on-dot"{glow_soft}/>
-    <text x="698" y="34" class="m st">SYSTEM // ONLINE</text>
-  </g>
 
   <!-- Left: 26x26 Avatar HUD Scanner Viewport -->
   <g{panel_sh}>
@@ -1123,7 +1105,7 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
   </g>
   <g id="avatar-particles">
     {"".join(av_rects)}
-    <g class="av-visor"{glow_soft}>{"".join(av_glow_rects)}</g>
+    <g{glow_soft}>{"".join(av_glow_rects)}</g>
   </g>
   <!-- Looping Neon Laser Scanner Beam -->
   <g clip-path="url(#avClip)">
@@ -1133,16 +1115,17 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     </g>
   </g>
 
-  <!-- Right: Terminal Command Tag -->
+  <!-- Hero Header Row (Left Prompt & Right Telemetry Pill share exact header_cy = {header_cy:.1f}) -->
   <g class="fu" style="animation-delay:0.08s">
-    <rect x="272" y="45" width="7" height="7" rx="1.8" fill="{theme["accent_bright"]}"{glow_soft}/>
-    <text x="286" y="52.5" class="m ps">$</text>
-    <text x="298" y="52.5" class="m pt">whoami --hud=cyber --grid=26x26</text>
+    <rect x="272" y="{sq_y:.2f}" width="{sq_h}" height="{sq_h}" rx="1.8" fill="{theme["accent_bright"]}"{glow_soft}/>
+    <text x="287" y="{header_cy:.1f}" dominant-baseline="central" class="m ps">$</text>
+    <text x="299" y="{header_cy:.1f}" dominant-baseline="central" class="m pt">whoami --hud=cyber --grid=26x26</text>
   </g>
-
-  <!-- Periodic Micro-Glitch Ghost Layers behind Pixel Font (reusing #nameGeom) -->
-  <use href="#nameGeom" fill="{theme["glitch_a"]}" class="gl-a"/>
-  <use href="#nameGeom" fill="{theme["glitch_b"]}" class="gl-b"/>
+  <g class="fu" style="animation-delay:0.12s">
+    <rect x="672" y="{pill_y:.1f}" width="156" height="{pill_h:.1f}" rx="6" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>
+    <circle cx="687" cy="{header_cy:.1f}" r="3.2" fill="{theme["online_dot"]}" opacity="1"{glow_soft}/>
+    <text x="698" y="{header_cy:.1f}" dominant-baseline="central" class="m st">SYSTEM // ONLINE</text>
+  </g>
 
   <!-- 5x7 Kinetic Slam Pixel Font Name -->
   <g id="pixel-name"{glow_soft}>
@@ -1155,24 +1138,24 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
 
   <!-- Handle Glass Pill + Full Name -->
   <g class="fu" style="animation-delay:0.88s">
-    <rect x="272" y="{meta_y - 14}" width="{len(username) * 8 + 26}" height="23" rx="6" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>
-    <text x="284" y="{meta_y + 1.5}" class="m hd">@{escape(username)}</text>
-    <text x="{272 + len(username) * 8 + 40}" y="{meta_y + 1.5}" class="m fn">·  {escape(PROFILE["full_name"])}</text>
+    <rect x="272" y="{meta_cy - 12:.1f}" width="{len(username) * 8 + 26}" height="24" rx="6" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>
+    <text x="284" y="{meta_cy:.1f}" dominant-baseline="central" class="m hd">@{escape(username)}</text>
+    <text x="{272 + len(username) * 8 + 40}" y="{meta_cy:.1f}" dominant-baseline="central" class="m fn">·  {escape(PROFILE["full_name"])}</text>
   </g>
 
   <!-- Tagline -->
   <g class="fu" style="animation-delay:1.02s">
-    <text x="272" y="{tagline_y}" class="m tg">{escape(tagline)}</text>
+    <text x="272" y="{tagline_y:.1f}" dominant-baseline="central" class="m tg">{escape(tagline)}</text>
   </g>
 
-  <!-- Location + Blinking Neon Cursor -->
+  <!-- Location + Steady Neon Terminal Cursor -->
   <g class="fu" style="animation-delay:1.15s">
-    <g transform="translate(272, {loc_y - 12})">
+    <g transform="translate(272, {loc_cy - 7.5:.1f})">
       <path d="M6.5 1.2C3.9 1.2 1.8 3.3 1.8 5.9C1.8 9.4 6.5 14.3 6.5 14.3C6.5 14.3 11.2 9.4 11.2 5.9C11.2 3.3 9.1 1.2 6.5 1.2Z" fill="none" stroke="{theme["accent"]}" stroke-width="1.5"/>
       <circle cx="6.5" cy="5.8" r="1.7" fill="{theme["accent_bright"]}"{glow_soft}/>
     </g>
-    <text x="292" y="{loc_y}" class="m lc">{escape(location)}  ·  <tspan class="ps">$</tspan> {escape(status)}</text>
-    <rect x="{cursor_x}" y="{loc_y - 10.5}" width="8" height="13" rx="2" fill="{theme["accent_bright"]}" class="cur"{glow_soft}/>
+    <text x="292" y="{loc_cy:.1f}" dominant-baseline="central" class="m lc">{escape(location)}  ·  <tspan class="ps">$</tspan> {escape(status)}</text>
+    <rect x="{cursor_x}" y="{loc_cy - 6.5:.1f}" width="8" height="13" rx="2" fill="{theme["accent_bright"]}" opacity="1"{glow_soft}/>
   </g>
 </svg>
 """
@@ -1207,7 +1190,6 @@ def build_about_svg(theme: dict[str, Any]) -> str:
         cy = start_y + i * row_h
         cx = 56 if i in (1, 2) else 38
         delay = round(0.10 + i * 0.11, 2)
-        ping_delay = round(i * 0.55, 2)
         node_c = node_colors[i % len(node_colors)]
         tag = c["tag"]
         ref = c.get("ref", "")
@@ -1223,17 +1205,17 @@ def build_about_svg(theme: dict[str, Any]) -> str:
         if ref:
             pill_x = SVG_WIDTH - 24 - pill_w
             ref_svg = (
-                f'<rect x="{pill_x:.1f}" y="{cy - 11.5}" width="{pill_w:.1f}" height="20" rx="5" '
+                f'<rect x="{pill_x:.1f}" y="{cy - 10:.1f}" width="{pill_w:.1f}" height="20" rx="5" '
                 f'fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>'
-                f'<text x="{pill_x + pill_w / 2:.1f}" y="{cy + 2}" text-anchor="middle" class="m rb">{escape(ref)}</text>'
+                f'<text x="{pill_x + pill_w / 2:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central" class="m rb">{escape(ref)}</text>'
             )
 
         rows_svg.append(
             f"""  <g class="cr" style="animation-delay:{delay}s">
-    <circle cx="{cx}" cy="{cy}" r="5.5" fill="none" stroke="{node_c}" stroke-width="1.4" class="ping" style="animation-delay:{ping_delay}s"/>
+    <circle cx="{cx}" cy="{cy}" r="8.5" fill="{node_c}" opacity="0.18"/>
     <circle cx="{cx}" cy="{cy}" r="4.5" fill="{node_c}" stroke="{theme["bg_mid"]}" stroke-width="1.5"{glow_soft}/>
-    <text x="{hash_x}" y="{cy + 4}" class="m ch">{escape(c["hash"])}</text>
-    <text x="{tag_x}" y="{cy + 4}" class="m cm"><tspan class="cg">{escape(tag)}</tspan> {escape(msg)}</text>
+    <text x="{hash_x}" y="{cy:.1f}" dominant-baseline="central" class="m ch">{escape(c["hash"])}</text>
+    <text x="{tag_x}" y="{cy:.1f}" dominant-baseline="central" class="m cm"><tspan class="cg">{escape(tag)}</tspan> {escape(msg)}</text>
     {ref_svg}
   </g>"""
         )
@@ -1257,18 +1239,10 @@ def build_about_svg(theme: dict[str, Any]) -> str:
     .cr{{opacity:0;animation:slideR 0.48s cubic-bezier(0.22,1,0.36,1) both}}
     .pulse-main{{stroke-dasharray:32 210;animation:flowMain 2.6s linear infinite}}
     .pulse-side{{stroke-dasharray:24 190;animation:flowSide 2.6s linear 0.65s infinite}}
-    .ping{{transform-box:fill-box;transform-origin:center;animation:radarPing 3.3s ease-out infinite}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
 
     @keyframes slideR{{0%{{opacity:0;transform:translateX(-22px)}}100%{{opacity:1;transform:translateX(0)}}}}
     @keyframes flowMain{{0%{{stroke-dashoffset:32}}100%{{stroke-dashoffset:-210}}}}
     @keyframes flowSide{{0%{{stroke-dashoffset:24}}100%{{stroke-dashoffset:-190}}}}
-    @keyframes radarPing{{
-      0%{{opacity:0.75;transform:scale(0.9)}}
-      60%{{opacity:0;transform:scale(2.5)}}
-      100%{{opacity:0;transform:scale(2.5)}}
-    }}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura)}
@@ -1363,7 +1337,6 @@ def build_stack_svg(theme: dict[str, Any]) -> str:
     .fl1{{animation:hoverFloat 4.4s ease-in-out 1.8s infinite}}
     .fl2{{animation:hoverFloat 4.4s ease-in-out 2.7s infinite}}
     .fl3{{animation:hoverFloat 4.4s ease-in-out 3.6s infinite}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
 
     @keyframes armoryIn{{
       0%{{opacity:0;transform:translateY(18px) scale(0.92)}}
@@ -1373,7 +1346,6 @@ def build_stack_svg(theme: dict[str, Any]) -> str:
       0%,100%{{transform:translateY(0)}}
       50%{{transform:translateY(-2.6px)}}
     }}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura)}
@@ -1445,12 +1417,12 @@ def build_stats_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
                 fill_col = theme["spark"] if is_tip else lv[lvl_idx]
                 b_idx = min(19, c_idx * 2 + row)
                 if is_tip:
-                    # Top spark block: entrance + pulsing reactor glow
+                    # Top spark block: crisp entrance + steady neon bloom (no flashing)
                     bars_svg.append(
-                        f'  <g class="bs b{b_idx}"><g class="spark"{glow_neon}>'
+                        f'  <g class="bs b{b_idx}"{glow_neon}>'
                         f'<rect x="{x_l:.1f}" y="{ry:.1f}" width="{sq_w}" height="{sq_h}" rx="2" fill="{fill_col}"/>'
                         f'<rect x="{x_r:.1f}" y="{ry:.1f}" width="{sq_w}" height="{sq_h}" rx="2" fill="{fill_col}"/>'
-                        f'</g></g>'
+                        f'</g>'
                     )
                 else:
                     bars_svg.append(
@@ -1516,10 +1488,8 @@ def build_stats_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     .lp{{font-weight:700;fill:{theme["text_primary"]}}}
 
     .bs{{opacity:0;transform-box:fill-box;transform-origin:center;animation:chargeUp 0.36s cubic-bezier(0.22,1,0.36,1) both}}
-    .spark{{animation:sparkPulse 1.9s ease-in-out 1.2s infinite}}
     .ws{{opacity:0;transform-box:fill-box;transform-origin:center;animation:wafflePop 0.44s cubic-bezier(0.22,1,0.36,1) both}}
     .lg{{opacity:0;animation:fadeIn 0.42s ease-out both}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
 
     {b_delays}
     {w_delays}
@@ -1528,32 +1498,30 @@ def build_stats_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
       0%{{opacity:0;transform:translateY(6px) scale(0.7)}}
       100%{{opacity:1;transform:translateY(0) scale(1)}}
     }}
-    @keyframes sparkPulse{{0%,100%{{opacity:1}}50%{{opacity:0.55}}}}
     @keyframes wafflePop{{
       0%{{opacity:0;transform:scale(0.15)}}
       72%{{opacity:1;transform:scale(1.12)}}
       100%{{opacity:1;transform:scale(1)}}
     }}
     @keyframes fadeIn{{from{{opacity:0}}to{{opacity:1}}}}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura)}
   {header}
 
-  <!-- Left Section: Reactor Telemetry -->
-  <rect x="26" y="54" width="7" height="7" rx="1.8" fill="{theme["accent"]}"{glow_soft}/>
-  <text x="39" y="61.5" class="m st">REACTOR TELEMETRY</text>
+  <!-- Left Section: Reactor Telemetry (shared sub_cy = 58.0) -->
+  <rect x="26" y="54.5" width="7" height="7" rx="1.8" fill="{theme["accent"]}"{glow_soft}/>
+  <text x="39" y="58.0" dominant-baseline="central" class="m st">REACTOR TELEMETRY</text>
 {chr(10).join(bars_svg)}
   <text x="232" y="256" text-anchor="middle" class="m ss">10-tier charge bars · peak spark active</text>
 
   <!-- Vertical HUD Divider -->
   <line x1="456" y1="54" x2="456" y2="264" stroke="{theme["divider"]}" stroke-width="1"/>
 
-  <!-- Right Section: 10x10 Matrix Waffle -->
-  <rect x="478" y="54" width="7" height="7" rx="1.8" fill="{theme["accent_bright"]}"{glow_soft}/>
-  <text x="491" y="61.5" class="m st">LANGUAGE MATRIX</text>
-  <text x="826" y="61.5" text-anchor="end" class="m ss">10×10 waffle (100 sq)</text>
+  <!-- Right Section: 10x10 Matrix Waffle (shared sub_cy = 58.0) -->
+  <rect x="478" y="54.5" width="7" height="7" rx="1.8" fill="{theme["accent_bright"]}"{glow_soft}/>
+  <text x="491" y="58.0" dominant-baseline="central" class="m st">LANGUAGE MATRIX</text>
+  <text x="826" y="58.0" text-anchor="end" dominant-baseline="central" class="m ss">10×10 waffle (100 sq)</text>
 
   <g{panel_sh}>
     <rect x="{w_ox - 8}" y="{w_oy - 8}" width="138.5" height="138.5" rx="9" fill="url(#glassGrad)" stroke="{theme["border"]}" stroke-width="1"/>
@@ -1591,18 +1559,19 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     # Compact 16-phase aurora wave classes (replaces 200+ inline styles!)
     aurora_css = "".join(f".a{i}{{animation-delay:{i * 0.25:.2f}s}}" for i in range(16))
 
-    # Header right-aligned Less [■][■][■][■][■] More legend
+    # Header right-aligned Less [■][■][■][■][■] More legend centered on header_cy = 19.5
+    header_cy = 19.5
     legend_x = 744
     legend_squares = "".join(
-        f'<rect x="{legend_x + i * 11}" y="15.5" width="8.5" height="8.5" rx="2" fill="{lv[i]}"'
+        f'<rect x="{legend_x + i * 11}" y="{header_cy - 4.25:.2f}" width="8.5" height="8.5" rx="2" fill="{lv[i]}"'
         + (f' stroke="{theme["border"]}" stroke-width="0.7"' if i == 0 else "")
         + "/>"
         for i in range(5)
     )
     header_legend = (
-        f'<text x="{legend_x - 6}" y="23.5" text-anchor="end" class="m hm">Less</text>'
+        f'<text x="{legend_x - 6}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">Less</text>'
         f'{legend_squares}'
-        f'<text x="{SVG_WIDTH - 22}" y="23.5" text-anchor="end" class="m hm">More</text>'
+        f'<text x="{SVG_WIDTH - 22}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">More</text>'
     )
     header = hud_header_bar(theme, 'git log --stat --since="1 year ago"', right_extra=header_legend)
 
@@ -1691,20 +1660,18 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     .tu{{font-size:9.5px;fill:{theme["text_secondary"]}}}
     .gv{{font-size:18px;font-weight:700;fill:{theme["accent_bright"]}}}
 
-    .aw{{animation:auroraWave 4.2s ease-in-out infinite}}
+    .aw{{animation:auroraWave 5.4s ease-in-out infinite}}
     .tc{{opacity:0;animation:cardSlide 0.52s cubic-bezier(0.22,1,0.36,1) both}}
     .arc-fill{{stroke-dasharray:{ring_circ};stroke-dashoffset:{ring_circ};animation:arcCharge 1.25s cubic-bezier(0.22,1,0.36,1) 0.32s both}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
 
     {aurora_css}
 
     @keyframes auroraWave{{
       0%,64%,100%{{opacity:1}}
-      32%{{opacity:0.32}}
+      32%{{opacity:0.65}}
     }}
     @keyframes cardSlide{{0%{{opacity:0;transform:translateX(14px)}}100%{{opacity:1;transform:translateX(0)}}}}
     @keyframes arcCharge{{from{{stroke-dashoffset:{ring_circ}}}to{{stroke-dashoffset:{ring_target}}}}}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura)}
@@ -1735,8 +1702,8 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
       <circle cx="0" cy="0" r="{ring_r}" fill="none" stroke="{theme["laser"]}" stroke-width="5" stroke-linecap="round" transform="rotate(-90)" class="arc-fill"{glow_neon}/>
       <text x="0" y="6" text-anchor="middle" class="m gv">{cur_s}</text>
     </g>
-    <circle cx="723" cy="79" r="3" fill="{theme["online_dot"]}" class="on-dot"{glow_soft}/>
-    <text x="732" y="82.5" class="m tl">CURRENT</text>
+    <circle cx="723" cy="79" r="3" fill="{theme["online_dot"]}" opacity="1"{glow_soft}/>
+    <text x="732" y="79" dominant-baseline="central" class="m tl">CURRENT</text>
     <text x="720" y="99" class="m tl" style="fill:{theme["text_primary"]};font-size:11px">STREAK</text>
     <text x="720" y="116" class="m tu">{cur_s} days active</text>
   </g>
@@ -1815,21 +1782,21 @@ def build_projects_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     <!-- Animated Top Laser Edge -->
     <line x1="{fx + 14:.1f}" y1="{fy + 0.8:.1f}" x2="{fx + fw - 14:.1f}" y2="{fy + 0.8:.1f}" stroke="{theme["laser"]}" stroke-width="1.8" stroke-linecap="round" class="laser-wide"{glow_neon}/>
     <rect x="{fx + 12:.1f}" y="{fy + 15:.1f}" width="4.5" height="{fh - 30:.1f}" rx="2.2" fill="{theme["accent_bright"]}"{glow_soft}/>
-    <!-- Featured Pill + Repo Name -->
-    <rect x="{fx + 28:.1f}" y="{fy + 14:.1f}" width="112" height="19" rx="5" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="0.9"/>
-    <text x="{fx + 84:.1f}" y="{fy + 27:.1f}" text-anchor="middle" class="m fb">★ FEATURED // 01</text>
-    <text x="{fx + 150:.1f}" y="{fy + 28:.1f}" class="m fn-big">{escape(f_name)}</text>
+    <!-- Featured Pill + Repo Name (shared row center fy + 24) -->
+    <rect x="{fx + 28:.1f}" y="{fy + 14:.1f}" width="112" height="20" rx="5" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="0.9"/>
+    <text x="{fx + 84:.1f}" y="{fy + 24:.1f}" text-anchor="middle" dominant-baseline="central" class="m fb">★ FEATURED // 01</text>
+    <text x="{fx + 150:.1f}" y="{fy + 24:.1f}" dominant-baseline="central" class="m fn-big">{escape(f_name)}</text>
     <!-- Star Counter -->
-    <g transform="translate({f_star_ix:.1f}, {fy + 16:.1f})">
+    <g transform="translate({f_star_ix:.1f}, {fy + 18:.1f})">
       <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="{theme["accent_bright"]}"{glow_soft}/>
     </g>
-    <text x="{f_star_tx:.1f}" y="{fy + 26:.1f}" text-anchor="end" class="m ps-cnt">{escape(f_stars)}</text>
+    <text x="{f_star_tx:.1f}" y="{fy + 24:.1f}" text-anchor="end" dominant-baseline="central" class="m ps-cnt">{escape(f_stars)}</text>
     {f_desc_svg}
-    <!-- Glowing Tech Tag Pill -->
+    <!-- Glowing Tech Tag Pill (shared center fy + fh - 17) -->
     <rect x="{fx + 28:.1f}" y="{fy + fh - 26:.1f}" width="{f_tag_w:.1f}" height="18" rx="5" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="0.9"/>
     <rect x="{fx + 35:.1f}" y="{fy + fh - 20:.1f}" width="6" height="6" rx="1.5" fill="{theme["accent_bright"]}"{glow_soft}/>
-    <text x="{fx + 46:.1f}" y="{fy + fh - 13.5:.1f}" class="m pt-lbl">{escape(f_tag)}</text>
-    <text x="{fx + 28 + f_tag_w + 14:.1f}" y="{fy + fh - 13.5:.1f}" class="m fm-meta">github.com/{escape(PROFILE["username"])}/{escape(f_name)}</text>
+    <text x="{fx + 46:.1f}" y="{fy + fh - 17:.1f}" dominant-baseline="central" class="m pt-lbl">{escape(f_tag)}</text>
+    <text x="{fx + 28 + f_tag_w + 14:.1f}" y="{fy + fh - 17:.1f}" dominant-baseline="central" class="m fm-meta">github.com/{escape(PROFILE["username"])}/{escape(f_name)}</text>
     <!-- Mini HUD Matrix -->
     <g opacity="0.9">{"".join(feat_matrix)}</g>
   </g>"""
@@ -1867,32 +1834,33 @@ def build_projects_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     <rect x="{cx:.1f}" y="{sub_y:.1f}" width="{sub_w:.1f}" height="{sub_h:.1f}" rx="10" fill="url(#glassGrad)" stroke="{theme["border"]}" stroke-width="1"/>
     <line x1="{cx + 12:.1f}" y1="{sub_y + 0.8:.1f}" x2="{cx + sub_w - 12:.1f}" y2="{sub_y + 0.8:.1f}" stroke="{theme["laser"]}" stroke-width="1.6" stroke-linecap="round" class="{laser_cls}"{glow_soft}/>
     <rect x="{cx + 12:.1f}" y="{sub_y + 15:.1f}" width="4" height="{sub_h - 30:.1f}" rx="2" fill="{col}"{glow_soft}/>
-    <!-- Inline Repo Icon -->
-    <g transform="translate({cx + 25:.1f}, {sub_y + 16:.1f})">
+    <!-- Inline Repo Icon + Name + Stars (shared row center sub_y + 23) -->
+    <g transform="translate({cx + 25:.1f}, {sub_y + 16.2:.1f})">
       <path d="M2 2.2C2 1.5 2.5 1 3.2 1H11.5V12.5H3.2C2.5 12.5 2 12 2 11.3V2.2Z" fill="none" stroke="{theme["accent"]}" stroke-width="1.35"/>
       <line x1="4.5" y1="4.4" x2="9.2" y2="4.4" stroke="{lv[4]}" stroke-width="1.2" stroke-linecap="round"/>
       <line x1="4.5" y1="7.2" x2="8.2" y2="7.2" stroke="{lv[3]}" stroke-width="1.2" stroke-linecap="round"/>
     </g>
-    <text x="{cx + 43:.1f}" y="{sub_y + 27.5:.1f}" class="m pn">{escape(name)}</text>
-    <g transform="translate({star_ix:.1f}, {sub_y + 16:.1f})">
+    <text x="{cx + 43:.1f}" y="{sub_y + 23:.1f}" dominant-baseline="central" class="m pn">{escape(name)}</text>
+    <g transform="translate({star_ix:.1f}, {sub_y + 17:.1f})">
       <polygon points="6,0.8 7.6,4.2 11.3,4.7 8.6,7.3 9.3,11 6,9.2 2.7,11 3.4,7.3 0.7,4.7 4.4,4.2" fill="{theme["accent_bright"]}"{glow_soft}/>
     </g>
-    <text x="{star_tx:.1f}" y="{sub_y + 26.5:.1f}" text-anchor="end" class="m ps-cnt">{escape(stars_str)}</text>
+    <text x="{star_tx:.1f}" y="{sub_y + 23:.1f}" text-anchor="end" dominant-baseline="central" class="m ps-cnt">{escape(stars_str)}</text>
     {desc_svg}
     <rect x="{cx + 26:.1f}" y="{sub_y + sub_h - 25:.1f}" width="{tag_w:.1f}" height="18" rx="5" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="0.9"/>
     <rect x="{cx + 33:.1f}" y="{sub_y + sub_h - 19:.1f}" width="6" height="6" rx="1.5" fill="{col}"/>
-    <text x="{cx + 44:.1f}" y="{sub_y + sub_h - 12.5:.1f}" class="m pt-lbl">{escape(tag)}</text>
+    <text x="{cx + 44:.1f}" y="{sub_y + sub_h - 16:.1f}" dominant-baseline="central" class="m pt-lbl">{escape(tag)}</text>
     {mini_sq}
   </g>"""
         )
 
-    # --- Signal Transmission Terminal Footer ---
+    # --- Signal Transmission Terminal Footer (shared footer_cy = 313.0) ---
+    footer_cy = 313.0
     today_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC")
     tx_squares = "".join(
-        f'<rect x="{220 + i * 11}" y="309.5" width="7.5" height="7.5" rx="1.8" fill="{lv[min(4, (i % 4) + 1)]}" class="tx tx{i}"{glow_soft if i >= 4 else ""}/>'
+        f'<rect x="{220 + i * 11}" y="{footer_cy - 3.75:.2f}" width="7.5" height="7.5" rx="1.8" fill="{lv[min(4, (i % 4) + 1)]}" class="tx tx{i}"{glow_soft if i >= 4 else ""}/>'
         for i in range(7)
     )
-    tx_css = "".join(f".tx{i}{{animation-delay:{i * 0.14:.2f}s}}" for i in range(7))
+    tx_css = "".join(f".tx{i}{{animation-delay:{i * 0.18:.2f}s}}" for i in range(7))
 
     aura = (
         '<ellipse cx="425" cy="105" rx="340" ry="78" fill="url(#auraA)"/>'
@@ -1922,18 +1890,14 @@ def build_projects_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     .laser-wide{{stroke-dasharray:150 860;animation:laserW 4.2s linear infinite}}
     .laser-sub-a{{stroke-dasharray:95 450;animation:laserS 3.8s linear 0.6s infinite}}
     .laser-sub-b{{stroke-dasharray:95 450;animation:laserS 3.8s linear 1.9s infinite}}
-    .tx{{animation:txSignal 1.8s ease-in-out infinite}}
-    .cur{{animation:curBlink 1.05s steps(2,start) infinite}}
-    .on-dot{{animation:dotBlink 1.8s ease-in-out infinite}}
+    .tx{{animation:txSignal 2.6s ease-in-out infinite}}
 
     {tx_css}
 
     @keyframes bentoRise{{0%{{opacity:0;transform:translateY(14px)}}100%{{opacity:1;transform:translateY(0)}}}}
     @keyframes laserW{{0%{{stroke-dashoffset:150}}100%{{stroke-dashoffset:-860}}}}
     @keyframes laserS{{0%{{stroke-dashoffset:95}}100%{{stroke-dashoffset:-450}}}}
-    @keyframes txSignal{{0%,100%{{opacity:0.22}}45%{{opacity:1}}}}
-    @keyframes curBlink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
-    @keyframes dotBlink{{0%,100%{{opacity:1}}50%{{opacity:0.25}}}}
+    @keyframes txSignal{{0%,100%{{opacity:0.52}}45%{{opacity:1}}}}
   ]]></style>
 
 {hud_card_shell(theme, height, aura)}
@@ -1943,15 +1907,15 @@ def build_projects_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
 {featured_card_svg}
 {chr(10).join(sub_cards)}
 
-  <!-- Signal-Transmission Terminal Footer -->
+  <!-- Signal-Transmission Terminal Footer (shared footer_cy = {footer_cy:.1f}) -->
   <path d="M1 292 H{SVG_WIDTH - 1} V{height - 14} Q{SVG_WIDTH - 1} {height - 1} {SVG_WIDTH - 14} {height - 1} H14 Q1 {height - 1} 1 {height - 14} Z" fill="url(#hdrGrad)"/>
   <line x1="1" y1="292" x2="{SVG_WIDTH - 1}" y2="292" stroke="{theme["divider"]}" stroke-width="1"/>
-  <text x="24" y="317" class="m cp">$</text>
-  <text x="37" y="317" class="m fc">git push origin main</text>
+  <text x="24" y="{footer_cy:.1f}" dominant-baseline="central" class="m cp">$</text>
+  <text x="37" y="{footer_cy:.1f}" dominant-baseline="central" class="m fc">git push origin main</text>
   {tx_squares}
-  <text x="306" y="317" class="m fm">TX // SYNCED</text>
-  <text x="{SVG_WIDTH - 38}" y="317" text-anchor="end" class="m fm">synced {escape(today_utc)}</text>
-  <rect x="{SVG_WIDTH - 30}" y="307.5" width="7" height="11.5" rx="1.8" fill="{theme["accent_bright"]}" class="cur"{glow_soft}/>
+  <text x="306" y="{footer_cy:.1f}" dominant-baseline="central" class="m fm">TX // SYNCED</text>
+  <text x="{SVG_WIDTH - 38}" y="{footer_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m fm">synced {escape(today_utc)}</text>
+  <rect x="{SVG_WIDTH - 30}" y="{footer_cy - 5.75:.2f}" width="7" height="11.5" rx="1.8" fill="{theme["accent_bright"]}" opacity="1"{glow_soft}/>
 </svg>
 """
 
