@@ -1,50 +1,62 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img alt="THIEN DUC — Sci-Fi HUD Hero" src="./assets/hero-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="THIEN DUC — Sci-Fi HUD Hero" src="./assets/hero-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
-  <img alt="About — Circuit git log --graph" src="./assets/about-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
+    <img alt="About — Circuit git log --graph" src="./assets/about-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-  <img alt="Stack — Cyberpunk Tech Armory" src="./assets/stack-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img alt="Stack — Cyberpunk Tech Armory" src="./assets/stack-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-  <img alt="Stats — Reactor Telemetry & 10x10 Language Matrix" src="./assets/stats-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+    <img alt="Stats — Reactor Telemetry & 10x10 Language Matrix" src="./assets/stats-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg" />
-  <img alt="52-Week Aurora Contribution Heatmap & Telemetry Streak HUD" src="./assets/streak-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg" />
+    <img alt="52-Week Aurora Contribution Heatmap & Telemetry Streak HUD" src="./assets/streak-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
-  <img alt="Featured Projects — Asymmetric Bento Spotlight" src="./assets/projects-dark.svg" width="850" />
-</picture>
+<a href="#readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
+    <img alt="Featured Projects — Asymmetric Bento Spotlight" src="./assets/projects-dark.svg" width="850" />
+  </picture>
+</a>
 
 <br />
 

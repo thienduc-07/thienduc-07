@@ -31,7 +31,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 import requests
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 # ==============================================================================
 # 1. USER PROFILE & FILTER CONFIGURATION
@@ -214,7 +214,13 @@ THEMES: dict[str, dict[str, Any]] = {
 }
 
 SVG_WIDTH = 850
+AVATAR_GRID = 40
 MONO_FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+SVG_LOCK_CSS = (
+    "svg,text,g,rect,path{"
+    "user-select:none;-webkit-user-select:none;-moz-user-select:none;"
+    "-webkit-user-drag:none;pointer-events:none}"
+)
 
 # ==============================================================================
 # 3. 5x7 BITMAP PIXEL FONT
@@ -633,12 +639,32 @@ def fetch_github_data(username: str, token: str | None) -> dict[str, Any]:
 
 
 # ==============================================================================
-# 6. AVATAR MATRIX LOADER (Pillow 26x26 quantization + synthetic fallback)
+# 6. 40x40 TRUE-COLOR PIXEL MOSAIC AVATAR LOADER (with Vignette & Window Mask)
 # ==============================================================================
 
 
-def load_avatar_matrix(repo_root: Path, mode: str) -> tuple[list[list[int]], bool]:
-    """Return (26x26 matrix of levels 0..4, used_real_image)."""
+def _build_fallback_mosaic(theme: dict[str, Any]) -> tuple[list[list[int]], list[str], bool]:
+    """Scale the 26x26 fallback cyber-dev grid cleanly to 40x40 using the 5 HUD levels."""
+    palette = list(theme["levels"])
+    grid: list[list[int]] = []
+    for r in range(AVATAR_GRID):
+        sr = min(25, int(r * 26 / AVATAR_GRID))
+        row = []
+        for c in range(AVATAR_GRID):
+            sc = min(25, int(c * 26 / AVATAR_GRID))
+            row.append(int(FALLBACK_AVATAR_GRID[sr][sc]))
+        grid.append(row)
+    return grid, palette, False
+
+
+def load_avatar_mosaic(repo_root: Path, mode: str, theme: dict[str, Any]) -> tuple[list[list[int]], list[str], bool]:
+    """
+    Build a 40x40 True-Color Pixel Mosaic from avatar.jpg:
+      - 90% subject-focused crop keeping crown, winking face, headphones & laptop centered
+      - Sharpness + gentle autocontrast so eyes, beak, crown & headphones stay crisp
+      - Radial vignette + directional upper-left window suppression blending edges into HUD bg
+      - Adaptive 72-color quantization (MEDIANCUT) so SVG stays compact & visually lossless
+    """
     avatar_path: Path | None = None
     for candidate in PROFILE["avatar_candidates"]:
         p = repo_root / candidate
@@ -647,35 +673,79 @@ def load_avatar_matrix(repo_root: Path, mode: str) -> tuple[list[list[int]], boo
             break
 
     if avatar_path is None:
-        matrix = [[int(ch) for ch in row] for row in FALLBACK_AVATAR_GRID]
-        assert len(matrix) == 26 and all(len(r) == 26 for r in matrix)
-        return matrix, False
+        return _build_fallback_mosaic(theme)
 
     try:
-        img = ImageOps.exif_transpose(Image.open(avatar_path)).convert("L")
+        img = ImageOps.exif_transpose(Image.open(avatar_path)).convert("RGB")
     except Exception as exc:
-        print(f"[warn] Could not decode {avatar_path.name} ({exc}) — using crafted 26x26 fallback avatar.")
-        matrix = [[int(ch) for ch in row] for row in FALLBACK_AVATAR_GRID]
-        return matrix, False
+        print(f"[warn] Could not decode {avatar_path.name} ({exc}) — using 40x40 fallback pattern.")
+        return _build_fallback_mosaic(theme)
 
     w, h = img.size
-    side = min(w, h)
-    img = img.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2))
-    img = img.resize((26, 26), Image.Resampling.LANCZOS)
-    img = ImageOps.autocontrast(img, cutoff=2)
+    # Zoom crop to ~90% centered on the duck + crown + headphones + laptop
+    side = int(min(w, h) * 0.90)
+    left = int((w - side) * 0.30)
+    top = int((h - side) * 0.48)
+    img = img.crop((left, top, left + side, top + side))
 
-    pixels = list(img.getdata())
-    matrix = []
-    for r in range(26):
-        row_levels = []
-        for c in range(26):
-            val = pixels[r * 26 + c]
-            level = min(4, int((val / 256.0) * 5))
-            if mode == "light":
-                level = 4 - level
-            row_levels.append(level)
-        matrix.append(row_levels)
-    return matrix, True
+    # Enhance local clarity & contrast prior to downsampling
+    img = ImageOps.autocontrast(img, cutoff=1)
+    img = ImageEnhance.Contrast(img).enhance(1.14)
+    img = ImageEnhance.Sharpness(img).enhance(1.9)
+
+    small = img.resize((AVATAR_GRID, AVATAR_GRID), Image.Resampling.LANCZOS)
+    small = ImageEnhance.Color(small).enhance(0.92 if mode == "dark" else 0.96)
+    small = ImageEnhance.Sharpness(small).enhance(1.28)
+
+    # Theme-harmonized backdrop color for smooth vignette & window edge blending
+    bg = (13, 21, 38) if mode == "dark" else (228, 238, 252)
+    blended = Image.new("RGB", (AVATAR_GRID, AVATAR_GRID))
+    px = small.load()
+    bpx = blended.load()
+
+    for r in range(AVATAR_GRID):
+        ny = (r + 0.5) / AVATAR_GRID
+        for c in range(AVATAR_GRID):
+            nx = (c + 0.5) / AVATAR_GRID
+            rv, gv, bv = px[c, r]
+
+            # Elliptical radial vignette centered on duck face/crown/headphones
+            dx = (nx - 0.53) / 0.53
+            dy = (ny - 0.49) / 0.53
+            rad = math.hypot(dx, dy)
+            vig = 1.0 if rad <= 0.76 else max(0.14, 1.0 - ((rad - 0.76) / 0.56) ** 1.55)
+
+            # Directional upper-left window suppression (leaves left headphone & laptop untouched)
+            wdx = (nx - 0.04) / 0.27
+            wdy = (ny - 0.19) / 0.38
+            wdist = math.hypot(wdx, wdy)
+            if wdist < 1.0:
+                vig *= 0.12 + 0.88 * (wdist ** 2.2)
+
+            # Subtle suppression for far right-edge warm lamp
+            if nx > 0.91 and ny > 0.48:
+                vig *= max(0.28, 1.0 - (nx - 0.91) * 5.2)
+
+            nr = max(0, min(255, int(round(rv * vig + bg[0] * (1.0 - vig)))))
+            ng = max(0, min(255, int(round(gv * vig + bg[1] * (1.0 - vig)))))
+            nb = max(0, min(255, int(round(bv * vig + bg[2] * (1.0 - vig)))))
+            bpx[c, r] = (nr, ng, nb)
+
+    # Adaptive 72-color palette keeps true-color fidelity while shrinking SVG CSS cleanly
+    q_img = blended.quantize(colors=72, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    raw_pal = q_img.getpalette() or []
+    indices = list(q_img.getdata())
+    used_indices = sorted(set(indices))
+    remap = {old_i: new_i for new_i, old_i in enumerate(used_indices)}
+    palette_hex = [
+        f"#{raw_pal[i * 3]:02x}{raw_pal[i * 3 + 1]:02x}{raw_pal[i * 3 + 2]:02x}"
+        for i in used_indices
+    ]
+    matrix = [
+        [remap[indices[r * AVATAR_GRID + c]] for c in range(AVATAR_GRID)]
+        for r in range(AVATAR_GRID)
+    ]
+    return matrix, palette_hex, True
 
 
 # ==============================================================================
@@ -817,11 +887,9 @@ def hud_card_shell(
 def hud_header_bar(
     theme: dict[str, Any],
     command: str,
-    right_badge: str = "SYSTEM // ONLINE",
-    right_extra: str = "",
-    show_online_dot: bool = True,
     height: int = 38,
 ) -> str:
+    """Minimalist HUD header bar (left status squares + command only, zero right status badges)."""
     lv = theme["levels"]
     glow = ' filter="url(#softGlow)"' if theme["is_dark"] else ""
     header_cy = (1 + height) / 2.0  # Exact vertical center of header bar (19.5)
@@ -836,18 +904,6 @@ def hud_header_bar(
         f'<text x="64" y="{header_cy:.1f}" dominant-baseline="central" class="m cp">$</text>',
         f'<text x="77" y="{header_cy:.1f}" dominant-baseline="central" class="m ct">{escape(command)}</text>',
     ]
-    if right_extra:
-        parts.append(right_extra)
-    elif right_badge:
-        if show_online_dot:
-            # Account for monospace 10.5px + 0.8px letter-spacing (~7.25px/char) + 12px gap
-            dot_x = SVG_WIDTH - 22 - len(right_badge) * 7.25 - 12
-            parts.append(
-                f'<circle cx="{dot_x:.1f}" cy="{header_cy:.1f}" r="3" fill="{theme["online_dot"]}" opacity="1"{glow}/>'
-            )
-        parts.append(
-            f'<text x="{SVG_WIDTH - 22}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">{escape(right_badge)}</text>'
-        )
     return "\n  ".join(parts)
 
 
@@ -916,19 +972,24 @@ def get_stack_icon_svg(name: str, theme: dict[str, Any]) -> str:
 # ==============================================================================
 
 
-def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_real_avatar: bool) -> str:
+def build_hero_svg(
+    theme: dict[str, Any],
+    avatar_matrix: list[list[int]],
+    avatar_palette: list[str],
+    used_real_avatar: bool,
+) -> str:
     height = 276
     lv = theme["levels"]
     glow_neon = ' filter="url(#neonGlow)"' if theme["is_dark"] else ""
     glow_soft = ' filter="url(#softGlow)"' if theme["is_dark"] else ""
     panel_sh = ' filter="url(#iceShadow)"' if not theme["is_dark"] else ""
 
-    # --- 12 Radial Scatter Keyframes for Particle Implosion (dramatic yet cleanly inside card) ---
+    # --- 12 Radial Scatter Keyframes for Particle Implosion (cleanly inside card) ---
     scatter_vectors = [
-        (-22, -18), (0, -24), (22, -18),
-        (26, -6), (22, 18), (10, 24),
-        (-10, 24), (-22, 18), (-26, -6),
-        (-18, -22), (18, -22), (0, 26),
+        (-20, -16), (0, -22), (20, -16),
+        (24, -5), (20, 16), (9, 22),
+        (-9, 22), (-20, 16), (-24, -5),
+        (-16, -20), (16, -20), (0, 24),
     ]
     scatter_css = []
     for idx, (dx, dy) in enumerate(scatter_vectors):
@@ -939,32 +1000,30 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
             f"100%{{opacity:1;transform:translate(0,0) scale(1)}}}}"
         )
 
-    # Compact delay buckets d0..d19 (0.04s increments) — eliminates 676 inline styles!
-    delay_css = "".join(f".d{i}{{animation-delay:{i * 0.045:.2f}s}}" for i in range(22))
+    # Compact delay buckets (d0..d21) + true-color palette classes (k0..kN)
+    delay_css = "".join(f".d{i}{{animation-delay:{i * 0.042:.2f}s}}" for i in range(22))
+    palette_css = "".join(f".k{i}{{fill:{col}}}" for i, col in enumerate(avatar_palette))
 
-    # --- Left: 26x26 Avatar Matrix ---
-    av_ox, av_oy = 30, 35
-    cell, pitch = 6, 8  # 26*8 - 2 = 206px inside 222x222 HUD viewport at (22, 27)
+    # --- Left: 40x40 True-Color Pixel Mosaic Avatar (4x4 cell + 1px gap => 199x199 centered in 222x222) ---
+    av_ox, av_oy = 34, 39
+    cell, pitch = 4, 5
+    center_rc = (AVATAR_GRID - 1) / 2.0
     av_rects: list[str] = []
-    av_glow_rects: list[str] = []
 
-    for r in range(26):
-        for c in range(26):
-            lvl = avatar_matrix[r][c]
+    for r in range(AVATAR_GRID):
+        y = av_oy + r * pitch
+        dr = r - center_rc
+        for c in range(AVATAR_GRID):
+            pal_idx = avatar_matrix[r][c]
             x = av_ox + c * pitch
-            y = av_oy + r * pitch
-            # Center-outward radial wave + angular direction for authentic implosion
-            dr = r - 12.5
-            dc = c - 12.5
+            dc = c - center_rc
             dist = math.hypot(dr, dc)
-            angle = math.atan2(dr, dc)  # -pi..pi
+            angle = math.atan2(dr, dc)
             sector = int(((angle + math.pi) / (2 * math.pi)) * 12) % 12
-            d_bucket = min(18, int(round(dist * 0.95)))
-            rect = f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1.7" fill="{lv[lvl]}" class="ac p{sector} d{d_bucket}"/>'
-            if lvl == 4 and not used_real_avatar:
-                av_glow_rects.append(rect)
-            else:
-                av_rects.append(rect)
+            d_bucket = min(17, int(round(dist * 0.62)))
+            av_rects.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1" class="a p{sector} d{d_bucket} k{pal_idx}"/>'
+            )
 
     # --- Right: 5x7 Pixel Font THIEN DUC ---
     display_name = PROFILE["display_name"].upper()
@@ -982,7 +1041,8 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     pf_cell = max(4, pf_pitch - 2)
     pf_ox = 272
     pf_h = 7 * pf_pitch - 2
-    pf_oy = 76 + max(0, (70 - pf_h) // 2)
+    # Vertically center the entire right block (pixel name + pill + tagline + location) inside height=276
+    pf_oy = 53 + max(0, (68 - pf_h) // 2)
     row_colors = [lv[4], lv[4], lv[3], lv[3], lv[3], lv[2], lv[2]]
 
     name_rects: list[str] = []
@@ -1005,17 +1065,10 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
         cursor_col += gw + 1
 
     name_w = total_cols * pf_pitch
-    name_bot = pf_oy + 7 * pf_pitch
-    meta_cy = max(172.0, name_bot + 26.0)
-    tagline_y = meta_cy + 31.0
-    loc_cy = tagline_y + 28.0
-
-    # Shared vertical center axis for Hero header row (left prompt + right SYSTEM // ONLINE pill)
-    header_cy = 38.0
-    pill_h = 24.0
-    pill_y = header_cy - pill_h / 2.0
-    sq_h = 7.5
-    sq_y = header_cy - sq_h / 2.0
+    name_bot = pf_oy + pf_h
+    meta_cy = max(153.0, name_bot + 32.0)
+    tagline_y = meta_cy + 34.0
+    loc_cy = tagline_y + 29.0
 
     username = PROFILE["username"]
     tagline = truncate_text(PROFILE["tagline"], 58)
@@ -1043,14 +1096,15 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     </linearGradient>"""
 
     aura_blobs = (
-        '<ellipse cx="135" cy="140" rx="155" ry="135" fill="url(#auraA)"/>'
-        '<ellipse cx="560" cy="118" rx="260" ry="110" fill="url(#auraB)"/>'
+        '<ellipse cx="135" cy="138" rx="155" ry="135" fill="url(#auraA)"/>'
+        '<ellipse cx="555" cy="138" rx="260" ry="110" fill="url(#auraB)"/>'
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_WIDTH}" height="{height}" viewBox="0 0 {SVG_WIDTH} {height}" fill="none" role="img" aria-label="{escape(display_name)} Cyberpunk HUD Hero">
   <title>{escape(display_name)} — Sci-Fi HUD Profile</title>
 {hud_common_defs(theme, height, extra_defs)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .ps{{font-size:12px;font-weight:700;fill:{theme["accent_bright"]}}}
     .pt{{font-size:11.5px;fill:{theme["text_muted"]}}}
@@ -1058,9 +1112,8 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     .fn{{font-size:12.5px;fill:{theme["text_secondary"]}}}
     .tg{{font-size:13.5px;fill:{theme["text_primary"]}}}
     .lc{{font-size:12px;fill:{theme["text_secondary"]}}}
-    .st{{font-size:10.5px;font-weight:700;letter-spacing:1px;fill:{theme["accent_bright"]}}}
 
-    .ac{{opacity:0;transform-box:fill-box;transform-origin:center;animation-duration:0.62s;animation-timing-function:cubic-bezier(0.22,1,0.36,1);animation-fill-mode:both}}
+    .a{{opacity:0;transform-box:fill-box;transform-origin:center;animation-duration:0.62s;animation-timing-function:cubic-bezier(0.22,1,0.36,1);animation-fill-mode:both}}
     .ks{{opacity:0;transform-box:fill-box;transform-origin:center;animation:slam 0.56s cubic-bezier(0.22,1,0.36,1) both}}
     .scan-beam{{animation:laserScan 6s cubic-bezier(0.4,0,0.2,1) 1.3s infinite;opacity:0}}
     .sheen-bar{{transform-box:fill-box;transform-origin:center;animation:sheenSweep 4.6s ease-in-out 1.4s infinite both}}
@@ -1068,6 +1121,7 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
 
     {"".join(scatter_css)}
     {delay_css}
+    {palette_css}
 
     @keyframes slam{{
       0%{{opacity:0;transform:translateY(-28px) scale(1.22)}}
@@ -1091,7 +1145,7 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
 
 {hud_card_shell(theme, height, aura_blobs)}
 
-  <!-- Left: 26x26 Avatar HUD Scanner Viewport -->
+  <!-- Left: 40x40 True-Color Pixel Mosaic Avatar HUD Scanner Viewport -->
   <g{panel_sh}>
     <rect x="22" y="27" width="222" height="222" rx="10" fill="url(#glassGrad)" stroke="{theme["border"]}" stroke-width="1"/>
     <line x1="36" y1="27.5" x2="230" y2="27.5" stroke="url(#topEdge)" stroke-width="1"/>
@@ -1105,7 +1159,6 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
   </g>
   <g id="avatar-particles">
     {"".join(av_rects)}
-    <g{glow_soft}>{"".join(av_glow_rects)}</g>
   </g>
   <!-- Looping Neon Laser Scanner Beam -->
   <g clip-path="url(#avClip)">
@@ -1115,19 +1168,7 @@ def build_hero_svg(theme: dict[str, Any], avatar_matrix: list[list[int]], used_r
     </g>
   </g>
 
-  <!-- Hero Header Row (Left Prompt & Right Telemetry Pill share exact header_cy = {header_cy:.1f}) -->
-  <g class="fu" style="animation-delay:0.08s">
-    <rect x="272" y="{sq_y:.2f}" width="{sq_h}" height="{sq_h}" rx="1.8" fill="{theme["accent_bright"]}"{glow_soft}/>
-    <text x="287" y="{header_cy:.1f}" dominant-baseline="central" class="m ps">$</text>
-    <text x="299" y="{header_cy:.1f}" dominant-baseline="central" class="m pt">whoami --hud=cyber --grid=26x26</text>
-  </g>
-  <g class="fu" style="animation-delay:0.12s">
-    <rect x="672" y="{pill_y:.1f}" width="156" height="{pill_h:.1f}" rx="6" fill="{theme["badge_bg"]}" stroke="{theme["badge_border"]}" stroke-width="1"/>
-    <circle cx="687" cy="{header_cy:.1f}" r="3.2" fill="{theme["online_dot"]}" opacity="1"{glow_soft}/>
-    <text x="698" y="{header_cy:.1f}" dominant-baseline="central" class="m st">SYSTEM // ONLINE</text>
-  </g>
-
-  <!-- 5x7 Kinetic Slam Pixel Font Name -->
+  <!-- 5x7 Kinetic Slam Pixel Font Name (vertically balanced with avatar) -->
   <g id="pixel-name"{glow_soft}>
     {"".join(name_rects)}
   </g>
@@ -1221,12 +1262,13 @@ def build_about_svg(theme: dict[str, Any]) -> str:
         )
 
     aura = '<ellipse cx="140" cy="145" rx="180" ry="120" fill="url(#auraB)"/>'
-    header = hud_header_bar(theme, f"git log --graph --oneline -n {len(commits)}", "BRANCH // MAIN")
+    header = hud_header_bar(theme, "git log --graph")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_WIDTH}" height="{height}" viewBox="0 0 {SVG_WIDTH} {height}" fill="none" role="img" aria-label="About — Circuit git log graph">
   <title>About — Circuit git log --graph</title>
 {hud_common_defs(theme, height)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .cp{{font-size:12.5px;font-weight:700;fill:{theme["accent_bright"]}}}
     .ct{{font-size:12.5px;fill:{theme["text_primary"]}}}
@@ -1319,12 +1361,13 @@ def build_stack_svg(theme: dict[str, Any]) -> str:
         )
 
     aura = '<ellipse cx="425" cy="128" rx="340" ry="95" fill="url(#auraB)"/>'
-    header = hud_header_bar(theme, "ls ~/stack --armory", f"{len(items)} MODULES // ARMED")
+    header = hud_header_bar(theme, "ls ~/stack")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_WIDTH}" height="{height}" viewBox="0 0 {SVG_WIDTH} {height}" fill="none" role="img" aria-label="Tech Stack Armory">
   <title>Stack — Cyberpunk Tech Armory</title>
 {hud_common_defs(theme, height)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .cp{{font-size:12.5px;font-weight:700;fill:{theme["accent_bright"]}}}
     .ct{{font-size:12.5px;fill:{theme["text_primary"]}}}
@@ -1465,17 +1508,17 @@ def build_stats_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
             f'<tspan class="lp">{pct}%</tspan></text></g>'
         )
 
-    src_tag = "LIVE // GRAPHQL" if data["source"] == "live" else "PREVIEW // SYNC"
     aura = (
         '<ellipse cx="230" cy="155" rx="190" ry="110" fill="url(#auraB)"/>'
         '<ellipse cx="650" cy="145" rx="150" ry="110" fill="url(#auraA)"/>'
     )
-    header = hud_header_bar(theme, "gh stats --telemetry --langs", src_tag)
+    header = hud_header_bar(theme, "gh stats")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_WIDTH}" height="{height}" viewBox="0 0 {SVG_WIDTH} {height}" fill="none" role="img" aria-label="GitHub Stats and Top Languages">
   <title>Stats — Reactor Telemetry &amp; 10x10 Matrix Waffle</title>
 {hud_common_defs(theme, height)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .cp{{font-size:12.5px;font-weight:700;fill:{theme["accent_bright"]}}}
     .ct{{font-size:12.5px;fill:{theme["text_primary"]}}}
@@ -1559,21 +1602,22 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
     # Compact 16-phase aurora wave classes (replaces 200+ inline styles!)
     aurora_css = "".join(f".a{i}{{animation-delay:{i * 0.25:.2f}s}}" for i in range(16))
 
-    # Header right-aligned Less [■][■][■][■][■] More legend centered on header_cy = 19.5
-    header_cy = 19.5
-    legend_x = 744
+    # Clean minimalist header bar (zero right-side badges); place scale legend cleanly in heatmap footer
+    header = hud_header_bar(theme, "gh streak")
+
+    foot_cy = 195.0
+    legend_x = 326
     legend_squares = "".join(
-        f'<rect x="{legend_x + i * 11}" y="{header_cy - 4.25:.2f}" width="8.5" height="8.5" rx="2" fill="{lv[i]}"'
+        f'<rect x="{legend_x + i * 10.5:.1f}" y="{foot_cy - 4.0:.1f}" width="8" height="8" rx="1.8" fill="{lv[i]}"'
         + (f' stroke="{theme["border"]}" stroke-width="0.7"' if i == 0 else "")
         + "/>"
         for i in range(5)
     )
-    header_legend = (
-        f'<text x="{legend_x - 6}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">Less</text>'
+    footer_legend = (
+        f'<text x="{legend_x - 6}" y="{foot_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hf">Less</text>'
         f'{legend_squares}'
-        f'<text x="{SVG_WIDTH - 22}" y="{header_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hm">More</text>'
+        f'<text x="{legend_x + 56}" y="{foot_cy:.1f}" dominant-baseline="central" class="m hf">More</text>'
     )
-    header = hud_header_bar(theme, 'git log --stat --since="1 year ago"', right_extra=header_legend)
 
     # Month labels (skip tiny partial first month so all 12 labels sit cleanly)
     month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -1649,6 +1693,7 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
   <title>Contribution Aurora &amp; Telemetry Streak HUD</title>
 {hud_common_defs(theme, height)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .cp{{font-size:12.5px;font-weight:700;fill:{theme["accent_bright"]}}}
     .ct{{font-size:12.5px;fill:{theme["text_primary"]}}}
@@ -1685,9 +1730,10 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
   <g id="heatmap-base">{"".join(cells_base)}</g>
   <g id="heatmap-peak"{glow_soft}>{"".join(cells_peak)}</g>
 
-  <!-- Heatmap Footer -->
-  <text x="48" y="196" class="m hf">{escape(date_span)}</text>
-  <text x="607" y="196" text-anchor="end" class="m hf">{active_days} active days</text>
+  <!-- Heatmap Footer (Date Range | Less..More Scale | Active Days) -->
+  <text x="48" y="{foot_cy:.1f}" dominant-baseline="central" class="m hf">{escape(date_span)}</text>
+  {footer_legend}
+  <text x="607" y="{foot_cy:.1f}" text-anchor="end" dominant-baseline="central" class="m hf">{active_days} active days</text>
 
   <!-- Vertical HUD Divider -->
   <line x1="624" y1="54" x2="624" y2="208" stroke="{theme["divider"]}" stroke-width="1"/>
@@ -1702,8 +1748,7 @@ def build_streak_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
       <circle cx="0" cy="0" r="{ring_r}" fill="none" stroke="{theme["laser"]}" stroke-width="5" stroke-linecap="round" transform="rotate(-90)" class="arc-fill"{glow_neon}/>
       <text x="0" y="6" text-anchor="middle" class="m gv">{cur_s}</text>
     </g>
-    <circle cx="723" cy="79" r="3" fill="{theme["online_dot"]}" opacity="1"{glow_soft}/>
-    <text x="732" y="79" dominant-baseline="central" class="m tl">CURRENT</text>
+    <text x="720" y="79" dominant-baseline="central" class="m tl">CURRENT</text>
     <text x="720" y="99" class="m tl" style="fill:{theme["text_primary"]};font-size:11px">STREAK</text>
     <text x="720" y="116" class="m tu">{cur_s} days active</text>
   </g>
@@ -1866,12 +1911,13 @@ def build_projects_svg(theme: dict[str, Any], data: dict[str, Any]) -> str:
         '<ellipse cx="425" cy="105" rx="340" ry="78" fill="url(#auraA)"/>'
         '<ellipse cx="425" cy="230" rx="320" ry="85" fill="url(#auraB)"/>'
     )
-    header = hud_header_bar(theme, "gh repo list --featured --bento", "3 SPOTLIGHT // ACTIVE")
+    header = hud_header_bar(theme, "gh repo list --pinned")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_WIDTH}" height="{height}" viewBox="0 0 {SVG_WIDTH} {height}" fill="none" role="img" aria-label="Featured Bento Projects">
   <title>Featured Projects — Asymmetric Bento Spotlight</title>
 {hud_common_defs(theme, height)}
   <style><![CDATA[
+    {SVG_LOCK_CSS}
     .m{{font-family:{MONO_FONT}}}
     .cp{{font-size:12.5px;font-weight:700;fill:{theme["accent_bright"]}}}
     .ct{{font-size:12.5px;fill:{theme["text_primary"]}}}
@@ -1939,13 +1985,13 @@ def main() -> int:
     generated: list[Path] = []
     for mode in ("dark", "light"):
         theme = THEMES[mode]
-        avatar_matrix, used_real = load_avatar_matrix(repo_root, mode)
+        avatar_matrix, avatar_palette, used_real = load_avatar_mosaic(repo_root, mode, theme)
         if mode == "dark":
-            src_msg = "avatar image" if used_real else "crafted 26x26 fallback pattern"
+            src_msg = f"40x40 true-color mosaic ({len(avatar_palette)} colors)" if used_real else "40x40 fallback pattern"
             print(f"[info] Hero avatar source: {src_msg}")
 
         svgs = {
-            "hero": build_hero_svg(theme, avatar_matrix, used_real),
+            "hero": build_hero_svg(theme, avatar_matrix, avatar_palette, used_real),
             "about": build_about_svg(theme),
             "stack": build_stack_svg(theme),
             "stats": build_stats_svg(theme, data),

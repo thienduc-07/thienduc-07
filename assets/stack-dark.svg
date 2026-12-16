@@ -46,6 +46,7 @@
 
   </defs>
   <style><![CDATA[
+    svg,text,g,rect,path{user-select:none;-webkit-user-select:none;-moz-user-select:none;-webkit-user-drag:none;pointer-events:none}
     .m{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}
     .cp{font-size:12.5px;font-weight:700;fill:#00e5ff}
     .ct{font-size:12.5px;fill:#eaf2ff}
@@ -91,9 +92,7 @@
   <rect x="32" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#58a6ff"/>
   <rect x="44" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#00e5ff" filter="url(#softGlow)"/>
   <text x="64" y="19.5" dominant-baseline="central" class="m cp">$</text>
-  <text x="77" y="19.5" dominant-baseline="central" class="m ct">ls ~/stack --armory</text>
-  <circle cx="685.5" cy="19.5" r="3" fill="#00e5ff" opacity="1" filter="url(#softGlow)"/>
-  <text x="828" y="19.5" text-anchor="end" dominant-baseline="central" class="m hm">8 MODULES // ARMED</text>
+  <text x="77" y="19.5" dominant-baseline="central" class="m ct">ls ~/stack</text>
 
   <g class="te" style="animation-delay:0.08s">
     <g class="fl0">
