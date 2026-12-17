@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="274" viewBox="0 0 850 274" fill="none" role="img" aria-label="About — Circuit git log graph">
-  <title>About — Circuit git log --graph</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="220" viewBox="0 0 850 220" fill="none" role="img" aria-label="About — Circuit git log graph">
+  <title>About — Circuit git log</title>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
@@ -32,7 +32,7 @@
       <circle cx="2" cy="2" r="0.85" fill="#2563eb" opacity="0.09"/>
     </pattern>
     <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="849" height="273" rx="14"/>
+      <rect x="0.5" y="0.5" width="849" height="219" rx="14"/>
     </clipPath>
     <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="1.4" result="b"/>
@@ -54,13 +54,9 @@
   <style><![CDATA[
     svg,text,g,rect,path{user-select:none;-webkit-user-select:none;-moz-user-select:none;-webkit-user-drag:none;pointer-events:none}
     .m{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace}
-    .cp{font-size:12.5px;font-weight:700;fill:#1e3a8a}
-    .ct{font-size:12.5px;fill:#0b1930}
-    .hm{font-size:10.5px;font-weight:700;letter-spacing:0.8px;fill:#607799}
     .ch{font-size:12px;font-weight:700;fill:#1e3a8a}
     .cg{font-size:12px;font-weight:700;fill:#2563eb}
     .cm{font-size:12.5px;fill:#0b1930}
-    .rb{font-size:10.5px;font-weight:700;fill:#1e3a8a}
 
     .cr{opacity:0;animation:slideR 0.48s cubic-bezier(0.22,1,0.36,1) both}
     .pulse-main{stroke-dasharray:32 210;animation:flowMain 2.6s linear infinite}
@@ -72,78 +68,65 @@
   ]]></style>
 
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="850" height="274" fill="url(#bgGrad)"/>
-    <rect x="0" y="0" width="850" height="274" fill="url(#dotGrid)"/>
-    <ellipse cx="140" cy="145" rx="180" ry="120" fill="url(#auraB)"/>
+    <rect x="0" y="0" width="850" height="220" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="850" height="220" fill="url(#dotGrid)"/>
+    <ellipse cx="140" cy="110" rx="180" ry="105" fill="url(#auraB)"/>
   </g>
-  <rect x="0.5" y="0.5" width="849" height="273" rx="14" fill="none" stroke="#c9dcf4" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="849" height="219" rx="14" fill="none" stroke="#c9dcf4" stroke-width="1"/>
   <!-- Top Specular Edge -->
   <line x1="28" y1="1" x2="822" y2="1" stroke="url(#topEdge)" stroke-width="1.2"/>
   <!-- HUD Corner Brackets -->
   <g stroke-width="1.8" stroke-linecap="round" fill="none">
     <path d="M1 20 V11 Q1 1 11 1 H22" stroke="#2563eb"/>
     <path d="M828 1 H839 Q849 1 849 11 V20" stroke="#0284c7"/>
-    <path d="M1 254 V263 Q1 273 11 273 H22" stroke="#0284c7"/>
-    <path d="M828 273 H839 Q849 273 849 263 V254" stroke="#2563eb"/>
+    <path d="M1 200 V209 Q1 219 11 219 H22" stroke="#0284c7"/>
+    <path d="M828 219 H839 Q849 219 849 209 V200" stroke="#2563eb"/>
   </g>
-  <line x1="380" y1="270" x2="380" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="390" y1="270" x2="390" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="400" y1="270" x2="400" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="410" y1="270" x2="410" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="420" y1="270" x2="420" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="430" y1="270" x2="430" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="440" y1="270" x2="440" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="450" y1="270" x2="450" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="460" y1="270" x2="460" y2="273" stroke="#c9dcf4" stroke-width="1"/><line x1="470" y1="270" x2="470" y2="273" stroke="#c9dcf4" stroke-width="1"/>
-  <path d="M14 1 H836 Q849 1 849 14 V38 H1 V14 Q1 1 14 1 Z" fill="url(#hdrGrad)"/>
-  <line x1="1" y1="38" x2="849" y2="38" stroke="#dae6f7" stroke-width="1"/>
-  <rect x="20" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#60a5fa"/>
-  <rect x="32" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#2563eb"/>
-  <rect x="44" y="15.75" width="7.5" height="7.5" rx="1.8" fill="#1e3a8a"/>
-  <text x="64" y="19.5" dominant-baseline="central" class="m cp">$</text>
-  <text x="77" y="19.5" dominant-baseline="central" class="m ct">git log --graph</text>
+  <line x1="380" y1="216" x2="380" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="390" y1="216" x2="390" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="400" y1="216" x2="400" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="410" y1="216" x2="410" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="420" y1="216" x2="420" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="430" y1="216" x2="430" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="440" y1="216" x2="440" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="450" y1="216" x2="450" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="460" y1="216" x2="460" y2="219" stroke="#c9dcf4" stroke-width="1"/><line x1="470" y1="216" x2="470" y2="219" stroke="#c9dcf4" stroke-width="1"/>
 
   <!-- Base Circuit Rails -->
-  <line x1="38" y1="68" x2="38" y2="228" stroke="#bfdbfe" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M38 68 C50 74, 56 92, 56 100 L56 132 C56 144, 50 156, 38 164" fill="none" stroke="#bfdbfe" stroke-width="2" opacity="0.85"/>
+  <line x1="38" y1="32" x2="38" y2="187" stroke="#bfdbfe" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M38 32 C50 38, 56 55, 56 63 L56 94 C56 106, 50 117, 38 125" fill="none" stroke="#bfdbfe" stroke-width="2" opacity="0.85"/>
 
   <!-- Flowing Neon Energy Pulses -->
-  <line x1="38" y1="68" x2="38" y2="228" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" class="pulse-main"/>
-  <path d="M38 68 C50 74, 56 92, 56 100 L56 132 C56 144, 50 156, 38 164" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" class="pulse-side"/>
+  <line x1="38" y1="32" x2="38" y2="187" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" class="pulse-main"/>
+  <path d="M38 32 C50 38, 56 55, 56 63 L56 94 C56 106, 50 117, 38 125" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" class="pulse-side"/>
 
   <!-- Commit Rows -->
   <g class="cr" style="animation-delay:0.1s">
-    <circle cx="38" cy="68" r="8.5" fill="#1e3a8a" opacity="0.18"/>
-    <circle cx="38" cy="68" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="68.0" dominant-baseline="central" class="m ch">a7f3c91</text>
-    <text x="146" y="68.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(ai):</tspan> Building autonomous AI agents &amp; Python automation</text>
-    <rect x="726.4" y="58.0" width="99.6" height="20" rx="5" fill="#e4efff" stroke="#a7c8f5" stroke-width="1"/><text x="776.2" y="68.0" text-anchor="middle" dominant-baseline="central" class="m rb">HEAD -&gt; main</text>
+    <circle cx="38" cy="32" r="8.5" fill="#1e3a8a" opacity="0.18"/>
+    <circle cx="38" cy="32" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="32.0" dominant-baseline="central" class="m ch">a7f3c91</text>
+    <text x="146" y="32.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(ai):</tspan> Building autonomous AI agents &amp; Python automation</text>
   </g>
   <g class="cr" style="animation-delay:0.21s">
-    <circle cx="56" cy="100" r="8.5" fill="#2563eb" opacity="0.18"/>
-    <circle cx="56" cy="100" r="4.5" fill="#2563eb" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="100.0" dominant-baseline="central" class="m ch">e4b20d8</text>
-    <text x="146" y="100.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(web):</tspan> Crafting full-stack Python &amp; TypeScript applications</text>
-    <rect x="746.8" y="90.0" width="79.2" height="20" rx="5" fill="#e4efff" stroke="#a7c8f5" stroke-width="1"/><text x="786.4" y="100.0" text-anchor="middle" dominant-baseline="central" class="m rb">feat/core</text>
+    <circle cx="56" cy="63" r="8.5" fill="#2563eb" opacity="0.18"/>
+    <circle cx="56" cy="63" r="4.5" fill="#2563eb" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="63.0" dominant-baseline="central" class="m ch">e4b20d8</text>
+    <text x="146" y="63.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(web):</tspan> Crafting full-stack Python &amp; TypeScript applications</text>
   </g>
   <g class="cr" style="animation-delay:0.32s">
-    <circle cx="56" cy="132" r="8.5" fill="#1e3a8a" opacity="0.18"/>
-    <circle cx="56" cy="132" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="132.0" dominant-baseline="central" class="m ch">9c18f5a</text>
-    <text x="146" y="132.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(game):</tspan> Prototyping interactive C# &amp; browser experiences</text>
-    
+    <circle cx="56" cy="94" r="8.5" fill="#1e3a8a" opacity="0.18"/>
+    <circle cx="56" cy="94" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="94.0" dominant-baseline="central" class="m ch">9c18f5a</text>
+    <text x="146" y="94.0" dominant-baseline="central" class="m cm"><tspan class="cg">feat(game):</tspan> Prototyping interactive C# &amp; browser experiences</text>
   </g>
   <g class="cr" style="animation-delay:0.43s">
-    <circle cx="38" cy="164" r="8.5" fill="#2563eb" opacity="0.18"/>
-    <circle cx="38" cy="164" r="4.5" fill="#2563eb" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="164.0" dominant-baseline="central" class="m ch">6d04e2b</text>
-    <text x="146" y="164.0" dominant-baseline="central" class="m cm"><tspan class="cg">style(ui):</tspan> Obsessed with crisp sci-fi HUDs &amp; smooth CSS motion</text>
-    
+    <circle cx="38" cy="125" r="8.5" fill="#2563eb" opacity="0.18"/>
+    <circle cx="38" cy="125" r="4.5" fill="#2563eb" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="125.0" dominant-baseline="central" class="m ch">6d04e2b</text>
+    <text x="146" y="125.0" dominant-baseline="central" class="m cm"><tspan class="cg">style(ui):</tspan> Obsessed with crisp sci-fi HUDs &amp; smooth CSS motion</text>
   </g>
   <g class="cr" style="animation-delay:0.54s">
-    <circle cx="38" cy="196" r="8.5" fill="#60a5fa" opacity="0.18"/>
-    <circle cx="38" cy="196" r="4.5" fill="#60a5fa" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="196.0" dominant-baseline="central" class="m ch">3b91a4c</text>
-    <text x="146" y="196.0" dominant-baseline="central" class="m cm"><tspan class="cg">chore(loc):</tspan> Based in Ho Chi Minh City · Shipping ideas every week</text>
-    
+    <circle cx="38" cy="156" r="8.5" fill="#60a5fa" opacity="0.18"/>
+    <circle cx="38" cy="156" r="4.5" fill="#60a5fa" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="156.0" dominant-baseline="central" class="m ch">3b91a4c</text>
+    <text x="146" y="156.0" dominant-baseline="central" class="m cm"><tspan class="cg">chore(loc):</tspan> Based in Ho Chi Minh City · Shipping ideas every week</text>
   </g>
   <g class="cr" style="animation-delay:0.65s">
-    <circle cx="38" cy="228" r="8.5" fill="#1e3a8a" opacity="0.18"/>
-    <circle cx="38" cy="228" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
-    <text x="80" y="228.0" dominant-baseline="central" class="m ch">1f52c7e</text>
-    <text x="146" y="228.0" dominant-baseline="central" class="m cm"><tspan class="cg">docs(now):</tspan> Always exploring new tools &amp; open-source workflows</text>
-    <rect x="780.8" y="218.0" width="45.2" height="20" rx="5" fill="#e4efff" stroke="#a7c8f5" stroke-width="1"/><text x="803.4" y="228.0" text-anchor="middle" dominant-baseline="central" class="m rb">v2.0</text>
+    <circle cx="38" cy="187" r="8.5" fill="#1e3a8a" opacity="0.18"/>
+    <circle cx="38" cy="187" r="4.5" fill="#1e3a8a" stroke="#f7faff" stroke-width="1.5"/>
+    <text x="80" y="187.0" dominant-baseline="central" class="m ch">1f52c7e</text>
+    <text x="146" y="187.0" dominant-baseline="central" class="m cm"><tspan class="cg">docs(now):</tspan> Always exploring new tools &amp; open-source workflows</text>
   </g>
 </svg>
