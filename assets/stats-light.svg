@@ -100,7 +100,7 @@
   <!-- Left Section: Reactor Telemetry (shared sub_cy = 26.0) -->
   <rect x="26" y="22.5" width="7" height="7" rx="1.8" fill="#2563eb"/>
   <text x="39" y="26.0" dominant-baseline="central" class="m st">REACTOR TELEMETRY</text>
-  <text x="68" y="52" text-anchor="middle" class="m sv">911</text>
+  <text x="68" y="52" text-anchor="middle" class="m sv">906</text>
   <rect x="56.5" y="168.0" width="10" height="8" rx="2" fill="#e6f0ff"/><rect x="69.5" y="168.0" width="10" height="8" rx="2" fill="#e6f0ff"/>
   <rect x="56.5" y="168.0" width="10" height="8" rx="2" fill="#bfdbfe" class="bs b0"/><rect x="69.5" y="168.0" width="10" height="8" rx="2" fill="#bfdbfe" class="bs b0"/>
   <rect x="56.5" y="157.2" width="10" height="8" rx="2" fill="#e6f0ff"/><rect x="69.5" y="157.2" width="10" height="8" rx="2" fill="#e6f0ff"/>
